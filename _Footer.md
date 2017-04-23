@@ -1,0 +1,1 @@
+This project is developed by [dez1337](https://steemit.com/@dez1337)
