@@ -1,4 +1,49 @@
-# Version 0.2.0
+# How to perform operations?
+<b>Attention</b> <i> The following examples have been created and tested with version 0.2.1 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
+
+<b>TOC</b><br>
+* [Vote Operation](#voteOperation)<br>
+* [Comment Operation](#commentOperation)<br> 
+
+<a name="voteOperation"/>
+
+## Vote Operation
+
+```Java
+[...]
+VoteOperation voteOperation = new VoteOperation();
+voteOperation.setAuthor("dez1337");
+voteOperation.setPermlink("steem-java-api-learned-to-speak-graphene-update-5");
+voteOperation.setVoter("dez1337");
+try {
+     voteOperation.setWeight((short) 10000);
+} catch (InvalidActivityException e) {
+     LOGGER.error("Weight was to high.", e);
+}
+[...]
+```
+<a name="commentOperation"/>
+
+## Comment Operation
+
+```Java
+[...]
+CommentOperation commentOperation = new CommentOperation();
+commentOperation.setAuthor(new AccountName("dez1337"));
+commentOperation.setBody("Test SteemJ");
+commentOperation.setJsonMetadata("{}");
+commentOperation.setParentAuthor(new AccountName("dez1337"));
+commentOperation.setParentPermlink("steem-java-api-v0-2-0-has-been-released-update-6");
+commentOperation.setPermlink("re-steem-java-api-v0-2-0-has-been-released-update-6");
+commentOperation.setTitle("-");
+
+Operation[] operations = { commentOperation };
+[...]
+```
+
+# Full examples
+
+## Version 0.2.0
 
 ```Java
 package eu.bittrade.libs.steem.api.wrapper;
@@ -124,7 +169,7 @@ public class SteemAPIUsageExample {
 }
 ```
 
-# Version 0.1.0
+## Version 0.1.0
 
 ```Java
 package eu.bittrade.libs.steem.api.wrapper;
