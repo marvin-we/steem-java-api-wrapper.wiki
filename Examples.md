@@ -3,6 +3,7 @@
 
 <b>TOC</b><br>
 * [Vote Operation](#voteOperation)<br>
+* [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
 
 <a name="voteOperation"/>
@@ -22,7 +23,29 @@ try {
 }
 [...]
 ```
-<a name="commentOperation"/>
+
+<a name="claimRewardBalanceOperation"/>
+
+## Vote Operation
+
+<a name="Claim Reward Balance Operation"/>
+
+```Java
+[...]
+ArrayList<AccountName> accountsToRequest = new ArrayList<>();
+AccountName myAccountName = new AccountName("dez1337");
+accountsToRequest.add(myAccountName);
+ExtendedAccount myAccount = steemApiWrapper.getAccounts(accountsToRequest).get(0);
+
+ClaimRewardBalanceOperation claimRewardBalanceOpeartion = new ClaimRewardBalanceOperation();
+claimRewardBalanceOpeartion.setAccount(myAccountName);
+claimRewardBalanceOpeartion.setRewardSbd(myAccount.getRewardSdbBalance());
+claimRewardBalanceOpeartion.setRewardSteem(myAccount.getRewardSteemBalance());
+claimRewardBalanceOpeartion.setRewardVests(myAccount.getRewardVestingBalance());
+            
+Operation[] operations = { claimRewardBalanceOpeartion };
+[...]
+```
 
 ## Comment Operation
 
