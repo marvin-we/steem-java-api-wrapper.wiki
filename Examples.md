@@ -26,9 +26,7 @@ try {
 
 <a name="claimRewardBalanceOperation"/>
 
-## Vote Operation
-
-<a name="Claim Reward Balance Operation"/>
+## Claim Reward Balance Operation
 
 ```Java
 [...]
@@ -46,6 +44,8 @@ claimRewardBalanceOpeartion.setRewardVests(myAccount.getRewardVestingBalance());
 Operation[] operations = { claimRewardBalanceOpeartion };
 [...]
 ```
+
+<a name="commentOperation"/>
 
 ## Comment Operation
 
