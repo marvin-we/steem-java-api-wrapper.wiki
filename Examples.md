@@ -5,6 +5,7 @@
 * [Vote Operation](#voteOperation)<br>
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
+* [Transfer Operation](#transferOperation)<br> 
 
 <a name="voteOperation"/>
 
@@ -61,6 +62,25 @@ commentOperation.setPermlink("re-steem-java-api-v0-2-0-has-been-released-update-
 commentOperation.setTitle("-");
 
 Operation[] operations = { commentOperation };
+[...]
+```
+
+<a name="transferOperation"/>
+
+## TransferOperation
+
+```Java
+[...]
+TransferOperation transferOperation = new TransferOperation();
+transferOperation.setFrom(new AccountName("dez1337"));
+transferOperation.setTo(new AccountName("dez1337"));
+Asset amount = new Asset();
+amount.setAmount(1L);
+amount.setSymbol(AssetSymbolType.STEEM);
+transferOperation.setAmount(amount);
+transferOperation.setMemo("Test 4 SteemJ 0.2.2");
+            
+Operation[] operations = { transferOperation };
 [...]
 ```
 
