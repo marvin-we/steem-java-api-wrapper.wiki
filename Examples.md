@@ -2,26 +2,24 @@
 <b>Attention</b> <i> The following examples have been created and tested with version 0.2.2 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
 
 <b>TOC</b><br>
-* [Vote Operation](#voteOperation)<br>
+* [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
 * [Transfer Operation](#transferOperation)<br> 
+* [Vote Operation](#voteOperation)<br>
 
-<a name="voteOperation"/>
+<a name="accountWitnessVoteOperation "/>
 
-## Vote Operation
+## Account Witness Vote Operation
 
 ```Java
 [...]
-VoteOperation voteOperation = new VoteOperation();
-voteOperation.setAuthor("dez1337");
-voteOperation.setPermlink("steem-java-api-learned-to-speak-graphene-update-5");
-voteOperation.setVoter("dez1337");
-try {
-     voteOperation.setWeight((short) 10000);
-} catch (InvalidActivityException e) {
-     LOGGER.error("Weight was to high.", e);
-}
+AccountWitnessVoteOperation accountWitnessVoteOperation = new AccountWitnessVoteOperation();
+accountWitnessVoteOperation.setAccount(new AccountName("dez1337"));
+accountWitnessVoteOperation.setWitness(new AccountName("good-karma"));
+accountWitnessVoteOperation.setApprove(true);
+            
+Operation[] operations = { accountWitnessVoteOperation };
 [...]
 ```
 
@@ -81,6 +79,24 @@ transferOperation.setAmount(amount);
 transferOperation.setMemo("Test 4 SteemJ 0.2.2");
             
 Operation[] operations = { transferOperation };
+[...]
+```
+
+<a name="voteOperation"/>
+
+## Vote Operation
+
+```Java
+[...]
+VoteOperation voteOperation = new VoteOperation();
+voteOperation.setAuthor("dez1337");
+voteOperation.setPermlink("steem-java-api-learned-to-speak-graphene-update-5");
+voteOperation.setVoter("dez1337");
+try {
+     voteOperation.setWeight((short) 10000);
+} catch (InvalidActivityException e) {
+     LOGGER.error("Weight was to high.", e);
+}
 [...]
 ```
 
