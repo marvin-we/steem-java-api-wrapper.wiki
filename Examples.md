@@ -11,7 +11,7 @@
 <a name="accountWitnessVoteOperation "/>
 
 ## Account Witness Vote Operation
-**Since:** This operation is available since v0.2.3
+**Since:** This operation is available since v0.2.3<br>
 **Description:** Use this operation to vote for a witness. Your *active* privatekey is required to perform this action.
 
 ```Java
@@ -28,7 +28,7 @@ Operation[] operations = { accountWitnessVoteOperation };
 <a name="claimRewardBalanceOperation"/>
 
 ## Claim Reward Balance Operation
-**Since:** This operation is available since v0.2.2
+**Since:** This operation is available since v0.2.2<br>
 **Description:** Use this operation to collect the rewards for a specifc account. Your *posting* privatekey is required to perform this action.
 
 ```Java
@@ -51,7 +51,7 @@ Operation[] operations = { claimRewardBalanceOpeartion };
 <a name="commentOperation"/>
 
 ## Comment Operation
-**Since:** This operation is available since v0.2.1
+**Since:** This operation is available since v0.2.1<br>
 **Description:** Use this operation to create a comment. Your *posting* privatekey is required to perform this action.
 
 ```Java
@@ -72,7 +72,7 @@ Operation[] operations = { commentOperation };
 <a name="transferOperation"/>
 
 ## TransferOperation
-**Since:** This operation is available since v0.2.3
+**Since:** This operation is available since v0.2.3<br>
 **Description:** Use this operation to transfer STEEM or SBD to another account. Your *active* privatekey is required to perform this action.
 
 ```Java
@@ -93,7 +93,7 @@ Operation[] operations = { transferOperation };
 <a name="voteOperation"/>
 
 ## Vote Operation
-**Since:** This operation is available since v0.2.0
+**Since:** This operation is available since v0.2.0<br>
 **Description:** Use this operation to vote for a comment or a post. Your *posting* privatekey is required to perform this action.
 
 ```Java
