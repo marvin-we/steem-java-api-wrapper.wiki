@@ -5,6 +5,7 @@
 * [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
+* [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
 * [Transfer Operation](#transferOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
 
@@ -68,10 +69,41 @@ commentOperation.setTitle("-");
 Operation[] operations = { commentOperation };
 [...]
 ```
+<a name="limitOrderCreateOperation"/>
+
+## Limit Order Create Operation
+**Since:** This operation is available since v0.2.3<br>
+**Description:** Use this operation to sell/buy STEEM or SBD on the internal market. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+// Sell 0,001 SDB for 0,010 STEEM. 
+LimitOrderCreateOperation limitOrderCreateOperation = new LimitOrderCreateOperation();
+
+Asset amountToSell = new Asset();
+amountToSell.setAmount(1L);
+amountToSell.setSymbol(AssetSymbolType.SBD);
+
+limitOrderCreateOperation.setAmountToSell(amountToSell);
+limitOrderCreateOperation.setExpirationDate(System.currentTimeMillis()
+       + SteemApiWrapperConfig.getInstance().getMaximumExpirationDateOffset() - 30000L);
+limitOrderCreateOperation.setFillOrKill(false);
+
+Asset minToReceive = new Asset();
+minToReceive.setAmount(10L);
+minToReceive.setSymbol(AssetSymbolType.STEEM);
+
+limitOrderCreateOperation.setMinToReceive(minToReceive);
+limitOrderCreateOperation.setOrderId(492995);
+limitOrderCreateOperation.setOwner(new AccountName("dez1337"));
+
+Operation[] operations = { limitOrderCreateOperation };
+[...]
+```
 
 <a name="transferOperation"/>
 
-## TransferOperation
+## Transfer Operation
 **Since:** This operation is available since v0.2.3<br>
 **Description:** Use this operation to transfer STEEM or SBD to another account. Your *active* privatekey is required to perform this action.
 
