@@ -5,6 +5,7 @@
 * [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
+* [Limit Order Cancel Operation](#limitOrderCancelOperation)<br> 
 * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
 * [Transfer Operation](#transferOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
@@ -69,6 +70,23 @@ commentOperation.setTitle("-");
 Operation[] operations = { commentOperation };
 [...]
 ```
+
+<a name="limitOrderCancelOperation"/>
+
+## Limit Order Cancel Operation
+**Since:** This operation is available since v0.2.3<br>
+**Description:** Use this operation to cancel an order. The balance will be returned to the owner. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+LimitOrderCancelOperation limitOrderCancelOperation = new LimitOrderCancelOperation();
+
+limitOrderCancelOperation.setOwner(new AccountName("dez1337"));
+limitOrderCancelOperation.setOrderId(492995L);
+Operation[] operations = { limitOrderCancelOperation};
+[...]
+```
+
 <a name="limitOrderCreateOperation"/>
 
 ## Limit Order Create Operation
