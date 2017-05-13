@@ -119,6 +119,42 @@ Operation[] operations = { limitOrderCreateOperation };
 [...]
 ```
 
+## Limit Order Create 2 Operation
+**Since:** This operation is available since v0.2.3<br>
+**Description:** Use this operation to sell/buy STEEM or SBD on the internal market. This operation is identical to the [Limit Order Create Operation](#limitOrderCreateOperation) except that it serializes the price rather than calculating it from other fields.
+
+```Java
+[...]
+limitOrderCreate2Operation = new LimitOrderCreate2Operation();
+
+Asset base = new Asset();
+base.setAmount(1L);
+base.setSymbol(AssetSymbolType.SBD);
+
+Asset quote = new Asset();
+quote.setAmount(10L);
+quote.setSymbol(AssetSymbolType.STEEM);
+
+Price exchangeRate = new Price();
+exchangeRate.setBase(base);
+exchangeRate.setQuote(quote);
+
+limitOrderCreate2Operation.setExchangeRate(exchangeRate);
+
+Asset amountToSell = new Asset();
+amountToSell.setAmount(1L);
+amountToSell.setSymbol(AssetSymbolType.SBD);
+
+limitOrderCreate2Operation.setAmountToSell(amountToSell);
+limitOrderCreate2Operation.setExpirationDate(EXPIRATION_DATE);
+limitOrderCreate2Operation.setFillOrKill(false);
+limitOrderCreate2Operation.setOrderId(492991L);
+limitOrderCreate2Operation.setOwner(new AccountName("dez1337"));
+
+Operation[] operations = { limitOrderCreate2Operation };
+[...]
+```
+
 <a name="transferOperation"/>
 
 ## Transfer Operation
