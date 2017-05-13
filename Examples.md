@@ -1,6 +1,8 @@
 # How to perform operations?
 <b>Attention</b> <i> The following examples have been created and tested with version 0.2.2 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
 
+<a name="toc"/>
+
 <b>TOC</b><br>
 * [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
@@ -13,7 +15,7 @@
 
 <a name="accountWitnessVoteOperation "/>
 
-## Account Witness Vote Operation
+## Account Witness Vote Operation [Back to TOC](#toc)
 **Since:** This operation is available since v0.2.3<br>
 **Description:** Use this operation to vote for a witness. Your *active* privatekey is required to perform this action.
 
