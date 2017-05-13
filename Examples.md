@@ -15,7 +15,7 @@
 
 <a name="accountWitnessVoteOperation "/>
 
-## Account Witness Vote Operation [Back to TOC](#toc)
+## Account Witness Vote Operation
 **Since:** This operation is available since v0.2.3<br>
 **Description:** Use this operation to vote for a witness. Your *active* privatekey is required to perform this action.
 
@@ -29,6 +29,7 @@ accountWitnessVoteOperation.setApprove(true);
 Operation[] operations = { accountWitnessVoteOperation };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="claimRewardBalanceOperation"/>
 
@@ -52,6 +53,7 @@ claimRewardBalanceOpeartion.setRewardVests(myAccount.getRewardVestingBalance());
 Operation[] operations = { claimRewardBalanceOpeartion };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="commentOperation"/>
 
@@ -73,6 +75,7 @@ commentOperation.setTitle("-");
 Operation[] operations = { commentOperation };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="limitOrderCancelOperation"/>
 
@@ -89,6 +92,7 @@ limitOrderCancelOperation.setOrderId(492995L);
 Operation[] operations = { limitOrderCancelOperation};
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="limitOrderCreateOperation"/>
 
@@ -121,6 +125,7 @@ limitOrderCreateOperation.setOwner(new AccountName("dez1337"));
 Operation[] operations = { limitOrderCreateOperation };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="limitOrderCreate2Operation"/>
 
@@ -159,6 +164,7 @@ limitOrderCreate2Operation.setOwner(new AccountName("dez1337"));
 Operation[] operations = { limitOrderCreate2Operation };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="transferOperation"/>
 
@@ -180,6 +186,7 @@ transferOperation.setMemo("Test 4 SteemJ 0.2.2");
 Operation[] operations = { transferOperation };
 [...]
 ```
+[Back to TOC](#toc)
 
 <a name="voteOperation"/>
 
@@ -200,6 +207,7 @@ try {
 }
 [...]
 ```
+[Back to TOC](#toc)
 
 # Full examples
 
