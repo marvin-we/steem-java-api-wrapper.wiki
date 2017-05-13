@@ -1,5 +1,5 @@
 # How to perform operations?
-<b>Attention</b> <i> The following examples have been created and tested with version 0.2.2 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
+<b>Attention</b> <i> The following examples have been created and tested with version 0.2.3 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
 
 <a name="toc"/>
 
