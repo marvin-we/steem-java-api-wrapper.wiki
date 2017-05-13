@@ -7,6 +7,7 @@
 * [Comment Operation](#commentOperation)<br> 
 * [Limit Order Cancel Operation](#limitOrderCancelOperation)<br> 
 * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
+* [Limit Order Create 2 Operation](#limitOrderCreate2Operation)<br> 
 * [Transfer Operation](#transferOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
 
@@ -118,6 +119,8 @@ limitOrderCreateOperation.setOwner(new AccountName("dez1337"));
 Operation[] operations = { limitOrderCreateOperation };
 [...]
 ```
+
+<a name="limitOrderCreate2Operation"/>
 
 ## Limit Order Create 2 Operation
 **Since:** This operation is available since v0.2.3<br>
