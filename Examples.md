@@ -11,6 +11,7 @@
 * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
 * [Limit Order Create 2 Operation](#limitOrderCreate2Operation)<br> 
 * [Transfer Operation](#transferOperation)<br> 
+* [Transfer To Vesting Operation](transferToVestingOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
 
 <a name="accountWitnessVoteOperation "/>
@@ -184,6 +185,28 @@ transferOperation.setAmount(amount);
 transferOperation.setMemo("Test 4 SteemJ 0.2.2");
             
 Operation[] operations = { transferOperation };
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="transferToVestingOperation"/>
+
+## Transfer To Vesting Operation
+**Since:** This operation is available since v0.2.4<br>
+**Description:** Use this operation to transfer SteemPower to another account. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+TransferToVestingOperation transferToVestingOperation = new TransferToVestingOperation();
+transferToVestingOperation.setFrom(new AccountName("dez1337"));
+transferToVestingOperation.setTo(new AccountName("dez1337"));
+Asset amount = new Asset();
+amount.setSymbol(AssetSymbolType.STEEM);
+amount.setAmount(1L);
+transferToVestingOperation.setAmount(amount);
+            
+ArrayList<Operation> operations = new ArrayList<>();
+operations.add(transferToVestingOperation);
 [...]
 ```
 [Back to TOC](#toc)
