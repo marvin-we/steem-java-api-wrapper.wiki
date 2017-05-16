@@ -200,9 +200,11 @@ Operation[] operations = { transferOperation };
 TransferToVestingOperation transferToVestingOperation = new TransferToVestingOperation();
 transferToVestingOperation.setFrom(new AccountName("dez1337"));
 transferToVestingOperation.setTo(new AccountName("dez1337"));
+
 Asset amount = new Asset();
 amount.setSymbol(AssetSymbolType.STEEM);
 amount.setAmount(1L);
+
 transferToVestingOperation.setAmount(amount);
             
 ArrayList<Operation> operations = new ArrayList<>();
