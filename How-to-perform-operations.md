@@ -12,6 +12,7 @@
 * [Transfer Operation](#transferOperation)<br> 
 * [Transfer To Vesting Operation](#transferToVestingOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
+* [Withdraw Vesting Operation](#withdrawVestingOperation)<br>
 * [Witness Update Operation](#witnessUpdateOperation)<br>
 
 <a name="accountWitnessVoteOperation "/>
@@ -233,6 +234,29 @@ try {
 
 ArrayList<Operation> operations = new ArrayList<>();
 operations.add(voteOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="witnessUpdateOperation"/>
+
+## Withdraw Vesting Operation 
+**Since:** This operation is available since v0.2.4<br>
+**Description:** Use this operation to start powering down. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+WithdrawVestingOperation withdrawVestingOperation = new WithdrawVestingOperation();
+withdrawVestingOperation.setAccount(new AccountName("dez1337"));
+            
+Asset vestingShares = new Asset();
+vestingShares.setAmount(1000);
+vestingShares.setSymbol(AssetSymbolType.VESTS);
+            
+withdrawVestingOperation.setVestingShares(vestingShares);
+         
+ArrayList<Operation> operations = new ArrayList<>();   
+operations.add(withdrawVestingOperation);
 [...]
 ```
 [Back to TOC](#toc)
