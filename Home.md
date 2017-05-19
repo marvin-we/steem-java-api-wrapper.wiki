@@ -1,1 +1,4 @@
-Welcome to the SteemJ Wiki!
+![SteemJ Logo](http://imgur.com/xJLQN1u)
+
+* [What is SteemJ?]()
+* [What is it used for?]()
