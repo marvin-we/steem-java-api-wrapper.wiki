@@ -238,7 +238,7 @@ operations.add(voteOperation);
 ```
 [Back to TOC](#toc)
 
-<a name="withdrawVestingOperation "/>
+<a name="withdrawVestingOperation"/>
 
 ## Withdraw Vesting Operation 
 **Since:** This operation is available since v0.2.4<br>
