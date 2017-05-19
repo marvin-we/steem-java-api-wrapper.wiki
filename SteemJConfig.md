@@ -1,1 +1,11 @@
-S
+private ClientEndpointConfig clientEndpointConfig;
+    private URI websocketEndpointURI;
+    private long timeout;
+    private String dateTimePattern;
+    private long maximumExpirationDateOffset;
+    private String timeZoneId;
+    private String username;
+    private char[] password;
+    private boolean sslVerificationDisabled;
+    private Map<PrivateKeyType, ECKey> privateKeys;
+    private Charset encodingCharset;
