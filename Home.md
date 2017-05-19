@@ -1,6 +1,5 @@
 ![SteemJ Logo](http://imgur.com/xJLQN1u.png)
 
-<br>
 
 **Notice** that this Wiki is under heavy development and may change a lot.
 
