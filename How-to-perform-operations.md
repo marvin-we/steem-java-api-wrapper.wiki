@@ -1,5 +1,4 @@
-# How to perform operations?
-<b>Attention</b> <i> The following examples have been created and tested with version 0.2.3 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
+<b>Attention:</b> <i> The following examples have been created and tested with version 0.2.3 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
 
 <a name="toc"/>
 
@@ -13,6 +12,7 @@
 * [Transfer Operation](#transferOperation)<br> 
 * [Transfer To Vesting Operation](#transferToVestingOperation)<br> 
 * [Vote Operation](#voteOperation)<br>
+* [Witness Update Operation](#witnessUpdateOperation)<br>
 
 <a name="accountWitnessVoteOperation "/>
 
@@ -230,6 +230,46 @@ try {
 } catch (InvalidActivityException e) {
      LOGGER.error("Weight was to high.", e);
 }
+
+ArrayList<Operation> operations = new ArrayList<>();
+operations.add(voteOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="witnessUpdateOperation"/>
+
+## Witness Update Operation
+**Since:** This operation is available since v0.2.4<br>
+**Description:** Use this operation to become a Witness or to update your Witness information. To generate a new key pair please have a look at the SteemJ [KeyGenerator](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Additional-Features#keyGenerator) class. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+WitnessUpdateOperation witnessUpdateOperation = new WitnessUpdateOperation();
+witnessUpdateOperation.setBlockSigningKey(new PublicKey("STM8gyvJtYyv5ZbT2ZxbAtgufQ5ovV2bq6EQp4YDTzQuSwyg7Ckry"));
+
+Asset fee = new Asset();
+fee.setAmount(0L);
+fee.setSymbol(AssetSymbolType.STEEM);
+
+witnessUpdateOperation.setFee(fee);
+witnessUpdateOperation.setOwner(new AccountName("dez1337"));
+            
+ChainProperties chainProperties = new ChainProperties();
+
+Asset accountCreationFee = new Asset();
+accountCreationFee.setAmount(5000L);
+accountCreationFee.setSymbol(AssetSymbolType.STEEM);
+
+chainProperties.setAccountCreationFee(accountCreationFee);
+chainProperties.setMaximumBlockSize(65536);
+chainProperties.setSdbInterestRate(0);
+            
+witnessUpdateOperation.setProperties(chainProperties);
+witnessUpdateOperation.setUrl("https://steemit.com/@dez1337");
+            
+ArrayList<Operation> operations = new ArrayList<>();
+operations.add(witnessUpdateOperation);
 [...]
 ```
 [Back to TOC](#toc)
