@@ -14,6 +14,22 @@ SteemJ comes with a common default configuration if you instantiate it which may
   * [Disable SSL Verification](#download)<br> 
   * [Private Keys](#download)<br> 
   * [Encoding Charset](#download)<br> 
-* [Environment Variables](#download)<br> 
+* [System Properties](#download)<br> 
    * [Credentials](#download)<br> 
    * [Private Keys](#download)<br> 
+
+
+# System Properties
+SteemJ allows you to provide some sensitive data as system properties. 
+
+## Credentials
+
+steemj.api.username<br>
+steemj.api.password<br>
+
+## Private Keys
+
+steemj.key.active <br>
+steemj.key.posting<br>
+steemj.key.owner<br>
+steemj.key.memo<br>
