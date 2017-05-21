@@ -1,4 +1,4 @@
-<b>Attention:</b> <i> The following examples have been created and tested with version 0.2.3 and may be outdated. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
+<b>Attention:</b> <i> The following examples have been created and tested with version 0.2.4 and may not work for older versions. If you find an example that is not working with the current version it would be great if you would create an issue for that.</i>
 
 <a name="toc"/>
 
@@ -280,9 +280,9 @@ operations.add(transferToVestingOperation);
 ```Java
 [...]
 VoteOperation voteOperation = new VoteOperation();
-voteOperation.setAuthor("dez1337");
+voteOperation.setAuthor(new AccountName("dez1337"));
 voteOperation.setPermlink("steem-java-api-learned-to-speak-graphene-update-5");
-voteOperation.setVoter("dez1337");
+voteOperation.setVoter(new AccountName("dez1337"));
 try {
      voteOperation.setWeight((short) 10000);
 } catch (InvalidActivityException e) {
