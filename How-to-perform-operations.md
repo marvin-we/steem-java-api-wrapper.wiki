@@ -7,6 +7,7 @@
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
 * [Convert Operation](#convertOperation)<br> 
+* [Feed Publish Operation](#feedPublishOperation)<br> 
 * [Limit Order Cancel Operation](#limitOrderCancelOperation)<br> 
 * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
 * [Limit Order Create 2 Operation](#limitOrderCreate2Operation)<br> 
@@ -99,6 +100,36 @@ convertOperation.setOwner(new AccountName("dez1337"));
 convertOperation.setRequestId(1337L);
             
 operations.add(convertOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="feedPublishOperation"/>
+
+## Feed Publish Operation
+**Since:** This operation is available since v0.2.4<br>
+**Description:** Witnesses can use this operation to publish the current price feed. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+FeedPublishOperation feedPublishOperation = new FeedPublishOperation();
+feedPublishOperation.setPublisher(new AccountName("dez1337"));
+
+// 1 STEEM = 1.15 SBD
+Asset base = new Asset();
+base.setAmount(115);
+base.setSymbol(AssetSymbolType.SBD);
+Asset quote = new Asset();
+quote.setAmount(100);
+quote.setSymbol(AssetSymbolType.STEEM);
+
+Price exchangeRate = new Price();
+exchangeRate.setBase(base);
+exchangeRate.setQuote(quote);
+
+feedPublishOperation.setExchangeRate(exchangeRate);
+
+operations.add(feedPublishOperation);
 [...]
 ```
 [Back to TOC](#toc)
