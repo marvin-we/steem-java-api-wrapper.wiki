@@ -115,7 +115,7 @@ LimitOrderCancelOperation limitOrderCancelOperation = new LimitOrderCancelOperat
 
 limitOrderCancelOperation.setOwner(new AccountName("dez1337"));
 limitOrderCancelOperation.setOrderId(492995L);
-operations.add(limitOrderCancelOperation};
+operations.add(limitOrderCancelOperation);
 [...]
 ```
 [Back to TOC](#toc)
