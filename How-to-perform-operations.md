@@ -6,6 +6,7 @@
 * [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
 * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
 * [Comment Operation](#commentOperation)<br> 
+* [Convert Operation](#convertOperation)<br> 
 * [Limit Order Cancel Operation](#limitOrderCancelOperation)<br> 
 * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
 * [Limit Order Create 2 Operation](#limitOrderCreate2Operation)<br> 
@@ -28,7 +29,7 @@ accountWitnessVoteOperation.setAccount(new AccountName("dez1337"));
 accountWitnessVoteOperation.setWitness(new AccountName("good-karma"));
 accountWitnessVoteOperation.setApprove(true);
             
-Operation[] operations = { accountWitnessVoteOperation };
+operations.add(accountWitnessVoteOperation);
 [...]
 ```
 [Back to TOC](#toc)
@@ -52,7 +53,7 @@ claimRewardBalanceOpeartion.setRewardSbd(myAccount.getRewardSdbBalance());
 claimRewardBalanceOpeartion.setRewardSteem(myAccount.getRewardSteemBalance());
 claimRewardBalanceOpeartion.setRewardVests(myAccount.getRewardVestingBalance());
             
-Operation[] operations = { claimRewardBalanceOpeartion };
+operations.add(claimRewardBalanceOpeartion };
 [...]
 ```
 [Back to TOC](#toc)
@@ -74,7 +75,30 @@ commentOperation.setParentPermlink("steem-java-api-v0-2-0-has-been-released-upda
 commentOperation.setPermlink("re-steem-java-api-v0-2-0-has-been-released-update-6");
 commentOperation.setTitle("-");
 
-Operation[] operations = { commentOperation };
+operations.add(commentOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="convertOperation"/>
+
+## Convert Operation
+**Since:** This operation is available since v0.2.4<br>
+**Description:** Use this operation to convert STEEM into SBD or the other way around. Your *active* privatekey is required to perform this action.
+
+```Java
+[...]
+ConvertOperation convertOperation = new ConvertOperation();
+            
+Asset amount = new Asset();
+amount.setAmount(1L);
+amount.setSymbol(AssetSymbolType.SBD);
+            
+convertOperation.setAmount(amount);
+convertOperation.setOwner(new AccountName("dez1337"));
+convertOperation.setRequestId(1337L);
+            
+operations.add(convertOperation);
 [...]
 ```
 [Back to TOC](#toc)
@@ -91,7 +115,7 @@ LimitOrderCancelOperation limitOrderCancelOperation = new LimitOrderCancelOperat
 
 limitOrderCancelOperation.setOwner(new AccountName("dez1337"));
 limitOrderCancelOperation.setOrderId(492995L);
-Operation[] operations = { limitOrderCancelOperation};
+operations.add(limitOrderCancelOperation};
 [...]
 ```
 [Back to TOC](#toc)
@@ -124,7 +148,7 @@ limitOrderCreateOperation.setMinToReceive(minToReceive);
 limitOrderCreateOperation.setOrderId(492995);
 limitOrderCreateOperation.setOwner(new AccountName("dez1337"));
 
-Operation[] operations = { limitOrderCreateOperation };
+operations.add(limitOrderCreateOperation);
 [...]
 ```
 [Back to TOC](#toc)
@@ -163,7 +187,7 @@ limitOrderCreate2Operation.setFillOrKill(false);
 limitOrderCreate2Operation.setOrderId(492991L);
 limitOrderCreate2Operation.setOwner(new AccountName("dez1337"));
 
-Operation[] operations = { limitOrderCreate2Operation };
+operations.add(limitOrderCreate2Operation);
 [...]
 ```
 [Back to TOC](#toc)
@@ -185,7 +209,7 @@ amount.setSymbol(AssetSymbolType.STEEM);
 transferOperation.setAmount(amount);
 transferOperation.setMemo("Test 4 SteemJ 0.2.2");
             
-Operation[] operations = { transferOperation };
+operations.add(transferOperation);
 [...]
 ```
 [Back to TOC](#toc)
@@ -369,7 +393,7 @@ public class SteemAPIUsageExample {
                 LOGGER.error("Weight was to high.", e);
             }
 
-            Operation[] operations = { voteOperation };
+            operations.add(voteOperation);
 
             // Get the current RefBlockNum and RefBlockPrefix from the global properties.
             GlobalProperties globalProperties = steemApiWrapper.getDynamicGlobalProperties();
