@@ -16,7 +16,7 @@
 * [Withdraw Vesting Operation](#withdrawVestingOperation)<br>
 * [Witness Update Operation](#witnessUpdateOperation)<br>
 
-<a name="accountWitnessVoteOperation "/>
+<a name="accountWitnessVoteOperation"/>
 
 ## Account Witness Vote Operation
 **Since:** This operation is available since v0.2.3<br>
