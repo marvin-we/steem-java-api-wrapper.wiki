@@ -263,7 +263,6 @@ amount.setAmount(1L);
 
 transferToVestingOperation.setAmount(amount);
             
-ArrayList<Operation> operations = new ArrayList<>();
 operations.add(transferToVestingOperation);
 [...]
 ```
@@ -287,7 +286,6 @@ try {
      LOGGER.error("Weight was to high.", e);
 }
 
-ArrayList<Operation> operations = new ArrayList<>();
 operations.add(voteOperation);
 [...]
 ```
@@ -309,8 +307,7 @@ vestingShares.setAmount(1000);
 vestingShares.setSymbol(AssetSymbolType.VESTS);
             
 withdrawVestingOperation.setVestingShares(vestingShares);
-         
-ArrayList<Operation> operations = new ArrayList<>();   
+
 operations.add(withdrawVestingOperation);
 [...]
 ```
@@ -347,7 +344,6 @@ chainProperties.setSdbInterestRate(0);
 witnessUpdateOperation.setProperties(chainProperties);
 witnessUpdateOperation.setUrl("https://steemit.com/@dez1337");
             
-ArrayList<Operation> operations = new ArrayList<>();
 operations.add(witnessUpdateOperation);
 [...]
 ```
