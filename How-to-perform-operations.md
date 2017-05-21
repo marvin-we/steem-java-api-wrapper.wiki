@@ -53,7 +53,7 @@ claimRewardBalanceOpeartion.setRewardSbd(myAccount.getRewardSdbBalance());
 claimRewardBalanceOpeartion.setRewardSteem(myAccount.getRewardSteemBalance());
 claimRewardBalanceOpeartion.setRewardVests(myAccount.getRewardVestingBalance());
             
-operations.add(claimRewardBalanceOpeartion };
+operations.add(claimRewardBalanceOperation);
 [...]
 ```
 [Back to TOC](#toc)
