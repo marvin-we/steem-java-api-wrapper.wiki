@@ -39,7 +39,8 @@ SteemJConfig myConfig = SteemJConfig.getInstance();
 # Configuration Examples
 The following chapters explain and show the available configurations.
 
-steemNodeEndpoint
+<a name="steemNodeEndpoint" />
+
 ## Steem Node Endpoint
 
 <a name="timeout" />
