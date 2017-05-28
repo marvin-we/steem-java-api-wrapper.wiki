@@ -3,12 +3,16 @@
 <a name="toc"/>
 
 <b>TOC</b><br>
-* [Create a new Transaction]()
-* [Add Operations]()
+* [Create a new Transaction](#createNewTransaction)
+* [Add Operations](#addOperations)
+  * [Account Create Operation](#accountCreateOperation)<br> 
+  * [Account Create With Delegation Operation](#accountCreateWithDelegationOperation)<br> 
   * [Account Witness Vote Operation](#accountWitnessVoteOperation)<br> 
   * [Claim Reward Balance Operation](#claimRewardBalanceOperation)<br> 
   * [Comment Operation](#commentOperation)<br> 
+  * [Comment Options Operation](#commentOptionsOperation)<br> 
   * [Convert Operation](#convertOperation)<br> 
+  * [Delete Comment Operation](#deleteCommentOperation)<br> 
   * [Feed Publish Operation](#feedPublishOperation)<br> 
   * [Limit Order Cancel Operation](#limitOrderCancelOperation)<br> 
   * [Limit Order Create Operation](#limitOrderCreateOperation)<br> 
@@ -19,6 +23,135 @@
   * [Withdraw Vesting Operation](#withdrawVestingOperation)<br>
   * [Witness Update Operation](#witnessUpdateOperation)<br>
 * [Broadcast your Transaction]()
+
+
+<a name="createNewTransaction"/>
+
+# Create a new Transaction
+Every write action, like writing a post or even voting, requires a [Operation](#addOperations) to be broadcastet to the nodes. Those Operations are embedded in so called Transactions. The following example shows how to create one.
+
+```Java
+[...]
+Transaction transaction = new Transaction();
+// The expiration date defines how long the transaction is valid. This field is optional and SteemJ will automatically use the current system time and an offset.
+transaction.setExpirationDate("2016-04-06T08:29:27UTC");
+// Define in which block the transaction should be added. In most cases this is the next available block which can be asked using the following lines:
+GlobalProperties globalProperties = steemApiWrapper.getDynamicGlobalProperties();
+int refBlockNum = (globalProperties.getHeadBlockNumber() & 0xFFFF);
+transaction.setRefBlockNum(refBlockNum);
+transaction.setRefBlockPrefix(globalProperties.getHeadBlockId());
+// There is also the option to add extensions to a transaction which are currently not used by Steem and therefore not supported by SteemJ.
+// transaction.setExtensions(extensions);
+
+// A Transaction accepts one or more Operations which have to be provided as an ArrayList.
+ArrayList<Operation> operations = new ArrayList<>();
+[...]
+```
+Now you can add one or more [Operations](#addOperations) to the *operations*-ArrayList.
+
+[Back to TOC](#toc)
+
+<a name="addOperations"/>
+
+# Add Operations
+The following chapters show how to create and add the different operations to a transaction object.
+
+[Back to TOC](#toc)
+
+<a name="accountCreateOperation"/>
+
+## Account Create Operation
+**Since:** This operation is available since v0.2.5<br>
+**Description:** Use this operation to create a new account. Your *active* privatekey and enough Steem to pay the creation fee are required to perform this action.
+
+```Java
+[...]
+AccountCreateOperation accountCreateOperation = new AccountCreateOperation();
+accountCreateOperation.setFee(new Asset(10000, AssetSymbolType.STEEM));
+accountCreateOperation.setCreator(new AccountName("dez1337"));
+accountCreateOperation.setJsonMetadata("");
+accountCreateOperation.setMemoKey(new PublicKey("STM6zLNtyFVToBsBZDsgMhgjpwysYVbsQD6YhP3kRkQhANUB4w7Qp"));
+accountCreateOperation.setNewAccountName(new AccountName("steemj"));
+
+Authority posting = new Authority();
+posting.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> postingKeyAuth = new HashMap<>();
+postingKeyAuth.put(new PublicKey("STM8CemMDjdUWSV5wKotEimhK6c4dY7p2PdzC2qM1HpAP8aLtZfE7"), 1);
+posting.setKeyAuths(postingKeyAuth);
+posting.setWeightThreshold(1);
+
+accountCreateOperation.setPosting(posting);
+
+Authority active = new Authority();
+active.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> activeKeyAuth = new HashMap<>();
+activeKeyAuth.put(new PublicKey("STM6pbVDAjRFiw6fkiKYCrkz7PFeL7XNAfefrsREwg8MKpJ9VYV9x"), 1);
+active.setKeyAuths(activeKeyAuth);
+active.setWeightThreshold(1);
+
+accountCreateOperation.setActive(active);
+
+Authority owner = new Authority();
+owner.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> ownerKeyAuth = new HashMap<>();
+ownerKeyAuth.put(new PublicKey("STM5jYVokmZHdEpwo5oCG3ES2Ca4VYzy6tM8pWWkGdgVnwo2mFLFq"), 1);
+owner.setKeyAuths(ownerKeyAuth);
+owner.setWeightThreshold(1);
+
+accountCreateOperation.setOwner(owner);
+
+operations.add(accountCreateOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="accountCreateWithDelegationOperation"/>
+
+## Account Create With Delegation Operation
+**Since:** This operation is available since v0.2.5<br>
+**Description:** Use this operation to create a new account while this time you can also delegate a part of your VESTS to the new account. Your *active* privatekey and enough Steem to pay the creation fee are required to perform this action.
+
+```Java
+[...]
+AccountCreateWithDelegationOperation accountCreateWithDelegationOperation = new AccountCreateWithDelegationOperation();
+accountCreateWithDelegationOperation.setFee(new Asset(500, AssetSymbolType.STEEM));
+accountCreateWithDelegationOperation.setDelegation(new Asset(155440933151L, AssetSymbolType.VESTS));
+accountCreateWithDelegationOperation.setCreator(new AccountName("dez1337"));
+accountCreateWithDelegationOperation.setJsonMetadata("");
+accountCreateWithDelegationOperation.setMemoKey(new PublicKey("STM6zLNtyFVToBsBZDsgMhgjpwysYVbsQD6YhP3kRkQhANUB4w7Qp"));
+accountCreateWithDelegationOperation.setNewAccountName(new AccountName("steemj"));
+
+Authority posting = new Authority();
+posting.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> postingKeyAuth = new HashMap<>();
+postingKeyAuth.put(new PublicKey("STM8CemMDjdUWSV5wKotEimhK6c4dY7p2PdzC2qM1HpAP8aLtZfE7"), 1);
+posting.setKeyAuths(postingKeyAuth);
+posting.setWeightThreshold(1);
+
+accountCreateWithDelegationOperation.setPosting(posting);
+
+Authority active = new Authority();
+active.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> activeKeyAuth = new HashMap<>();
+activeKeyAuth.put(new PublicKey("STM6pbVDAjRFiw6fkiKYCrkz7PFeL7XNAfefrsREwg8MKpJ9VYV9x"), 1);
+active.setKeyAuths(activeKeyAuth);
+active.setWeightThreshold(1);
+
+accountCreateWithDelegationOperation.setActive(active);
+
+Authority owner = new Authority();
+owner.setAccountAuths(new HashMap<>());
+Map<PublicKey, Integer> ownerKeyAuth = new HashMap<>();
+ownerKeyAuth.put(new PublicKey("STM5jYVokmZHdEpwo5oCG3ES2Ca4VYzy6tM8pWWkGdgVnwo2mFLFq"), 1);
+owner.setKeyAuths(ownerKeyAuth);
+owner.setWeightThreshold(1);
+
+accountCreateWithDelegationOperation.setOwner(owner);
+
+operations.add(accountCreateWithDelegationOperation);
+[...]
+```
+[Back to TOC](#toc)
 
 <a name="accountWitnessVoteOperation"/>
 
@@ -84,6 +217,26 @@ operations.add(commentOperation);
 ```
 [Back to TOC](#toc)
 
+<a name="commentOptionsOperation"/>
+
+## Comment Options Operation
+**Since:** This operation is available since v0.2.5<br>
+**Description:** Use this operation to change the default options of a comment. Your *posting* privatekey is required to perform this action.
+
+```Java
+[...]
+CommentOptionsOperation commentOptionsOperation = new CommentOptionsOperation();
+commentOptionsOperation.setAuthor(new AccountName("dez1337"));
+commentOptionsOperation.setPermlink("steemj-v0-2-4-has-been-released-update-9");
+commentOptionsOperation.setAllowVotes(true);
+commentOptionsOperation.setAllowCurationRewards(true);
+commentOptionsOperation.setPercentSteemDollars((short) 10000);
+
+operations.add(commentOptionsOperation);
+[...]
+```
+[Back to TOC](#toc)
+
 <a name="convertOperation"/>
 
 ## Convert Operation
@@ -103,6 +256,23 @@ convertOperation.setOwner(new AccountName("dez1337"));
 convertOperation.setRequestId(1337L);
             
 operations.add(convertOperation);
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="deleteCommentOperation"/>
+
+## Delete Comment Operation
+**Since:** This operation is available since v0.2.5<br>
+**Description:** Use this operation to delete a comment. Your *posting* privatekey is required to perform this action.
+
+```Java
+[...]
+DeleteCommentOperation deleteCommentOperation = new DeleteCommentOperation();
+deleteCommentOperation.setAuthor(new AccountName("dez1337"));
+deleteCommentOperation.setPermlink("re-re-dez1337-part-3-20170527t161702118z");
+
+operations.add(deleteCommentOperation);
 [...]
 ```
 [Back to TOC](#toc)
