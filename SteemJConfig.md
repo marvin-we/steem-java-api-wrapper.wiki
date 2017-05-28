@@ -3,20 +3,92 @@ SteemJ comes with a common default configuration if you instantiate it which may
 <a name="toc"/>
 
 <b>TOC</b><br>
-* [SteemJConfig Basics](#maven)<br> 
-* [Configuration Examples](#maven)<br> 
-  * [Steem Node Endpoint](#ivy)<br> 
-  * [Timeout](#gradle)<br> 
-  * [Date Time Pattern](#scala)<br>  
-  * [Maximum Expiration Date](#groovy)<br> 
-  * [Timezone](#download)<br> 
-  * [Credentials](#download)<br> 
-  * [Disable SSL Verification](#download)<br> 
-  * [Private Keys](#download)<br> 
-  * [Encoding Charset](#download)<br> 
+* [SteemJConfig Basics](#steemJConfigBasics)<br> 
+* [Configuration Examples](#configurationExamples)<br> 
+  * [Steem Node Endpoint](#steemNodeEndpoint)<br> 
+  * [Timeout](#timeout)<br> 
+  * [Date Time Pattern](#dateTimePattern)<br>  
+  * [Maximum Expiration Date](#maximumExpirationDate)<br> 
+  * [Timezone](#timezone)<br> 
+  * [Credentials](#credentials)<br> 
+  * [Disable SSL Verification](#disableSSLVerification)<br> 
+  * [Private Keys](#privateKeys)<br> 
+  * [Encoding Charset](#encodingCharset)<br> 
 * [System Properties](#systemProperties)<br> 
    * [Credentials](#envCredentials)<br> 
    * [Private Keys](#envPrivateKeys)<br> 
+
+<a name="steemJConfigBasics">
+
+# SteemJConfig Basics
+SteemJ ships with a default configuration that has been tested and that should allow you to execute all activities out of the box. For the case that this default configuration does not fit your needs you can find all required information in the following chapters to change it.
+
+Before you continue to read you need to know one additional thing: SteemJConfig is Singleton, which means that there is only one existing instance per application. While this feature does not allow to define different configurations for different threads, it makes it unnecessary to pass the configuration object to every single method.
+
+The following command shows how to get the currently used SteemJConfig-Instance.
+
+```Java
+[...]
+SteemJConfig myConfig = SteemJConfig.getInstance();
+[...]
+```
+[Back to TOC](#toc)
+
+<a name="configurationExamples" />
+
+# Configuration Examples
+The following chapters explain and show the available configurations.
+
+steemNodeEndpoint
+## Steem Node Endpoint
+
+<a name="timeout" />
+
+## Timeout
+
+[Back to TOC](#toc)
+
+<a name="dateTimePattern" />
+
+## Date Time Pattern
+
+[Back to TOC](#toc)
+
+<a name="maximumExpirationDate" />
+
+## Maximum Expiration Date
+
+[Back to TOC](#toc)
+
+<a name="timezone" />
+
+## Timezone
+
+[Back to TOC](#toc)
+
+<a name="credentials" />
+
+## Credentials
+
+[Back to TOC](#toc)
+
+<a name="disableSSLVerification" />
+
+## Disable SSL Verification
+
+[Back to TOC](#toc)
+
+<a name="privateKeys" />
+
+## Private Keys
+
+[Back to TOC](#toc)
+
+<a name="encodingCharset" />
+
+## Encoding Charset
+
+[Back to TOC](#toc)
 
 <a name="systemProperties" />
 
@@ -32,7 +104,6 @@ Parameter | Description | Example
 ----------|-------------|---------
 steemj.api.username| The username to login | java -jar yourApp.jar -Dsteemj.api.username="dez1337"
 steemj.api.password| The password to login | java -jar yourApp.jar -Dsteemj.api.password="secretPassword123"
-
 
 [Back to TOC](#toc)
 
