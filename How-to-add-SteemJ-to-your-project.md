@@ -13,9 +13,11 @@ This page shows several ways how to include SteemJ into your project.
 <a name="maven" />
 
 # Maven
+If you use the Maven-assembly plugin.
 To add SteemJ to your Maven project simply add the following dependency in your <i>pom.xml</i>.
 
 ```XML
+
 [...]
 <dependency>
   <groupId>eu.bittrade.libs</groupId>
