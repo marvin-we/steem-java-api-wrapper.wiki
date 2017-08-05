@@ -3,14 +3,20 @@ This page explains some additional features offered by SteemJ and provides some 
 <a name="toc"/>
 
 <b>TOC</b><br>
+* [Transaction Builder](#transactionBuilder)
 * [Key Generator](#keyGenerator)
+
+<a name="transactionBuilder" />
+
+# Transaction Builder
+Will come soon
 
 <a name="keyGenerator" />
 
 # Key Generator
 SteemJ offers a class called *KeyGenerator* which can be used to generate new Key pairs accepted by the Steem Blockchain. 
 
-## Generate one new Key Pair 
+## Generate a new Key Pair 
 SteemJ implements the "BrainKey Dictionary" introduced by Graphene. Due to that, SteemJ is able to generate new key pairs without any input from your side. 
 
 ```Java
