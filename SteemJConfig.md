@@ -134,6 +134,13 @@ myConfig.setSslVerificationDisabled(true);
 <a name="encodingCharset" />
 
 ## Encoding Charset
+Steam needs to serialize your inputs to send them to the Steem Node. Depending on which language and features you use in your in the text fields (like a post or a comment), a different Charset is needed. 
+
+Initially SteemJ was shipped with US_ASCII as the default setting. US_ASCII only needs one byte per Character and the idea was to minimize the traffic. When more and more people started to use SteemJ, it turns out that most of them want to use UTF-8 which is now the default since v0.3.2. Anyway, if you want to change the Charset you can do it like shown below.
+
+```JAVA
+myConfig.setEncodingCharset(StandardCharsets.US_ASCII);
+```
 
 [Back to TOC](#toc)
 
