@@ -85,6 +85,21 @@ myConfig.setDateTime("yyyy-mm-dd'T'HH:mm:ss", "UTC");
 <a name="maximumExpirationDate" />
 
 ## Maximum Expiration Date
+The expiration date defines the datetime until a transaction needs to be processed by the blockchain. Beside that, the expiration date is not allowed to be too far in the future. The maximum allowed offset is defined by Steem and is currently set to 1 hour. 
+
+To increase the usability, SteemJ will use the current datetime and add the offset to it to calculate the latest possible expiration date. Example:
+
+```CODE
+CurrentTime = 2017-07-08T13:20:15
+MaximumOffset = 1 hour
+MaximumExpirationDate = 2017-07-08T14:20:15
+```
+
+In case the Steem blockchain changes the maximum allowed offset, the transactions will be not be accepted because the expiration date is too far in the future. For this case SteemJ allows you to adjust the expiration date offset like shown in the following example.
+
+```JAVA
+myConfig.setMaximumExpirationDateOffset(40000L);
+```
 
 [Back to TOC](#toc)
 
