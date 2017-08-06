@@ -130,7 +130,7 @@ myConfig.setSslVerificationDisabled(true);
 ## Private Keys
 Private keys are required when you want to "write" data to the block chain. In case of Steem this can in example be a Vote or a Transfer of SBD. In nearly all cases, the write operation needs to be signed with the private key of the initiator - So for a Vote operation the posting key of the account who wants to vote is required or for a transfer operation the active key of the account sending the money is required.
 
-Since v0.3.2 SteemJ can handle the private keys of multiple accounts while it was only possible to store the private keys of a single account with earlier versions. The following example show how to add private keys for different users to the PrivateKeyStorage of SteemJConfig.
+Since v0.3.2 SteemJ can handle the private keys of multiple accounts while it was only possible to store the private keys of a single account with earlier versions. The following example shows how to add private keys for different users to the PrivateKeyStorage of SteemJConfig.
 
 ```JAVA
 List<ImmutablePair<PrivateKeyType, String>> privateKeys = new ArrayList<>();
