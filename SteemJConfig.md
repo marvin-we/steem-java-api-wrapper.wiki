@@ -42,6 +42,17 @@ The following chapters explain and show the available configurations.
 <a name="steemNodeEndpoint" />
 
 ## Steem Node Endpoint
+By default, SteemJ connects to the official Websocket Endpoint of the Steemit Node (wss://node.steem.ws). This configuration is adequate for most usecases as the most common plugins are enabled. However, the following example shows how to connect to another Steem Node.
+
+```JAVA
+try {
+        myConfig.setWebsocketEndpointURI(new URI("wss://this.piston.rocks"));
+} catch (URISyntaxException e) {
+        throw new RuntimeException("The given URI is not valid.", e);
+}
+```
+
+[Back to TOC](#toc)
 
 <a name="timeout" />
 
