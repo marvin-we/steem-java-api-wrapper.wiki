@@ -74,6 +74,11 @@ myConfig.setTimeout(0L);
 <a name="dateTimePattern" />
 
 ## Date Time Pattern
+SteemJ needs to parse dates provided by the Steem Node. By default, the pattern <i>"yyyy-MM-dd'T'HH:mm:ss"</i> and the timezone <i>"GMT"</i> are used by SteemJ. If you connect to a node returning dates in another format or with another timezone, you need to change the datetime pattern by providing the new pattern and the new timezone as shown below.
+
+```JAVA
+myConfig.setDateTime("yyyy-mm-dd'T'HH:mm:ss", "UTC");
+```
 
 [Back to TOC](#toc)
 
