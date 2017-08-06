@@ -103,7 +103,7 @@ To provide credentials SteemJ should use to login into the node, you can use fol
 
 Parameter | Description | Example
 ----------|-------------|---------
-steemj.api.username| The username to login | java -jar yourApp.jar -Dsteemj.api.username="dez1337"
+steemj.api.accountName| The username to login | java -jar yourApp.jar -Dsteemj.api.accountName="dez1337"
 steemj.api.password| The password to login | java -jar yourApp.jar -Dsteemj.api.password="secretPassword123"
 
 [Back to TOC](#toc)
