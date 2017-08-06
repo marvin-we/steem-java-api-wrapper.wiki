@@ -9,7 +9,6 @@ SteemJ comes with a common default configuration if you instantiate it which may
   * [Timeout](#timeout)<br> 
   * [Date Time Pattern](#dateTimePattern)<br>  
   * [Maximum Expiration Date](#maximumExpirationDate)<br> 
-  * [Timezone](#timezone)<br> 
   * [Credentials](#credentials)<br> 
   * [Disable SSL Verification](#disableSSLVerification)<br> 
   * [Private Keys](#privateKeys)<br> 
@@ -103,21 +102,26 @@ myConfig.setMaximumExpirationDateOffset(40000L);
 
 [Back to TOC](#toc)
 
-<a name="timezone" />
-
-## Timezone
-
-[Back to TOC](#toc)
-
 <a name="credentials" />
 
 ## Credentials
+The owner of a Steem Node is able to protect API plugins by denying ananoumous access. If you are connected to a node whose APIs are protected you can add the required credentials using the sample below.
+
+```JAVA
+myConfig.setAccountName(new AccountName("userallowedtoaccessapi"));
+myConfig.setPassword("mypassword".toCharArray());
+```
 
 [Back to TOC](#toc)
 
 <a name="disableSSLVerification" />
 
 ## Disable SSL Verification
+If SteemJ is connected to a Steem Node using WSS, but a non official SSL certificate is used, you can disable the SSL verification like shown below.
+
+```JAVA
+myConfig.setSslVerificationDisabled(true);
+```
 
 [Back to TOC](#toc)
 
