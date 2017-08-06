@@ -21,7 +21,7 @@ SteemJ comes with a common default configuration if you instantiate it which may
 <a name="steemJConfigBasics">
 
 # SteemJConfig Basics
-SteemJ ships with a default configuration that has been tested and that should allow you to execute all activities out of the box. For the case that this default configuration does not fit your needs you can find all required information in the following chapters to change it.
+SteemJ is shipped with a default configuration that has been tested and that should allow you to execute all activities out of the box. For the case that this default configuration does not fit your needs you can find all required information in the following chapters to change it.
 
 Before you continue to read you need to know one additional thing: SteemJConfig is Singleton, which means that there is only one existing instance per application. While this feature does not allow to define different configurations for different threads, it makes it unnecessary to pass the configuration object to every single method.
 
@@ -57,6 +57,17 @@ try {
 <a name="timeout" />
 
 ## Timeout
+To avoid that unanswered requests block your application forever, SteemJ has a build in Timeout mechanism. By default the Steem Node has to answer in 1 second, otherwise a TimeoutException will be thrown. If you have a slow internet connection or working with a huge dataset you can increase the timeout like shown in the example below.
+
+```JAVA
+myConfig.setTimeout(100000L);
+```
+
+Or disale it completly.
+
+```JAVA
+myConfig.setTimeout(0L);
+```
 
 [Back to TOC](#toc)
 
