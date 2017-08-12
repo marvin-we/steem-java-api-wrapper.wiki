@@ -1,8 +1,10 @@
 * [Home](https://github.com/marvin-we/steem-java-api-wrapper/wiki/home)
 * [Instruction and Examples](https://github.com/marvin-we/steem-java-api-wrapper/wiki)
    * [How to add SteemJ to your project](https://github.com/marvin-we/steem-java-api-wrapper/wiki/How-to-add-SteemJ-to-your-project)
+   * [Configuration Options](https://github.com/marvin-we/steem-java-api-wrapper/wiki/SteemJConfig)
+   * [Available Methods](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Available-Methods)
    * [How To Perform Operations](https://github.com/marvin-we/steem-java-api-wrapper/wiki/How-to-perform-operations)
    * [Additional Features](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Additional-Features)
-   * [Configuration Options](https://github.com/marvin-we/steem-java-api-wrapper/wiki/SteemJConfig)
+   * [Getting Notifications](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Get-Notifications)
    * [UseCases and Examples](https://github.com/marvin-we/steem-java-api-wrapper/wiki/UseCases-and-Examples)
 
