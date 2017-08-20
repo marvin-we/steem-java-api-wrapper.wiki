@@ -1,4 +1,18 @@
 
+## Database API
+
+## Plugins
+The node needs to enable those plugins
+
+## Market API
+
+## Account by key
+
+## History API
+
+## Block Info 
+
+## Block statistics
 
 ## Follow API
 
