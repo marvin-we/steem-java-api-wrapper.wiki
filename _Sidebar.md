@@ -1,6 +1,7 @@
 * [Home](https://github.com/marvin-we/steem-java-api-wrapper/wiki/home)
 * [Instruction and Examples](https://github.com/marvin-we/steem-java-api-wrapper/wiki/home)
    * [How to add SteemJ to your project](https://github.com/marvin-we/steem-java-api-wrapper/wiki/How-to-add-SteemJ-to-your-project)
+   * [Logging](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Logging)
    * [Configuration Options](https://github.com/marvin-we/steem-java-api-wrapper/wiki/SteemJConfig)
    * [Available Methods](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Available-Methods)
    * [Transaction Builder](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Transaction-Builder)
