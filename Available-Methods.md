@@ -19,7 +19,7 @@ The node needs to enable those plugins
 ## Block statistics
 
 ## Follow API
-The <i>follow_api</i> covers all api calls related to blogs, feeds, and followes.
+The <i>follow_api</i> covers all api calls related to blogs, feeds, and followers.
 
 <a name="toc"/>
 
@@ -46,6 +46,23 @@ Use this method to find out if an account is following another one or get a list
 <a name="getFollowing" />
 
 ### getFollowing
+Use this method to get a list of account names which the <code>following</code> account follows. 
+
+Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollowing</code> parameter which can be used to only receive accounts that the <code>following</code> account followed or muted after he or she followed or muted the <code>startFollowing</code> account.
+
+```JAVA
+List<FollowApiObject> following = steemApiWrapper.getFollowing(new AccountName("dez1337"),
+                new AccountName("good-karma"), FollowType.BLOG, (short) 10);
+```
+
+The sample above will return up to 10 account names <i>dez1337</i> has followed (<code>FollowType.Blog</code>) after he followed <i>good-karma</i>.
+
+```JAVA
+List<FollowApiObject> following = steemApiWrapper.getFollowing(new AccountName("dez1337"),
+                new AccountName(""), FollowType.BLOG, (short) 10);
+```
+
+The sample above will return up to 10 account names <i>dez1337</i> is following.
 
 [Back to TOC](#toc)
 
