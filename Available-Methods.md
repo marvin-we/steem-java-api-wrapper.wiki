@@ -52,6 +52,12 @@ Use this method to find out if an account is following another one or get a list
 <a name="getFollowCount" />
 
 ### getFollowCount
+Use this method to get the amount of accounts following the given <code>account</code> and the number of accounts this <code>account</code> follows.
+
+```JAVA
+FollowCountApiObject followCount = steemApiWrapper.getFollowCount(new AccountName("dez1337"));
+```
+The sample call above will return the number of accounts following <i>dez1337</i> and the number of accounts <i>dez1337</i> is following.
 
 [Back to TOC](#toc)
 
