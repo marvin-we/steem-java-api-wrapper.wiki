@@ -1,3 +1,7 @@
+<a name="toc"/>
+
+<b>TOC</b><br>
+* Follow API
 
 ## Database API
 
@@ -35,6 +39,7 @@ The <i>follow_api</i> covers all api calls related to blogs, feeds, and followes
 <a name="getFollowers" />
 
 ### getFollowers
+Use this method to find out if an account is following another one or get a list of all followers of an account.
 
 [Back to TOC](#toc)
 
@@ -92,6 +97,22 @@ Parameters
 <a name="getBlogAuthors" />
 
 ### getBlogAuthors
+Use this method to find out, how many blog entries of which authors have been published by an account.
+
+The method only requires an account name of the blog owner to analzse, so a method call could look like this.
+
+```JAVA
+List<PostsPerAuthorPair> blogAuthors = steemApiWrapper.getBlogAuthors(new AccountName("dez1337"));
+```
+
+And would return a list of pairs, while earch pair consists of an author name and the number of blog entries that <i>dez1337</i> has resteemed from this author. 
+
+```
+ausbitbank: 1
+good-karma: 3
+...
+```
+
+In this case two pairs have been returned, providing the information that <i>dez1337</i> has currently resteemed one post from <i>ausbitsbank</i> in his blog history, and three posts from <i>good-karma</i>.
 
 [Back to TOC](#toc)
-
