@@ -70,12 +70,39 @@ Use this method to find out if an account is following another one or get a list
 <a name="getBlogEntries" />
 
 ### getBlogEntries
+Use this method to get the blog entries of the given <code>author</code> based on the given coniditions.
+
+Each blog entry of an <code>author</code> (resteemed or posted on his/her own) has an <code>entryId</code>, while the <code>entryId</code> starts with 0 for the first blog entry and is increment by 1 for each resteem or post of the <code>author</code>.
+
+Steem allows to use the <code>entryId</code> as a search criteria: The first entry of the returned list is the blog entry with the given <code>entryId</code>. Beside that, the <code>limit</code> can be used to limit the number of results.
+
+```JAVA
+List<BlogEntry> blogEntries = steemApiWrapper.getBlogEntries(new AccountName("dez1337"), 5, (short) 2);
+```
+
+So if the method is called with <code>entryId</code> set to 5 and the <code>limit</code> is set to 2, the returned list will contain 2 entries: The first one is the blog entry with <code>entryId</code> of 5, the second one has the <code>entryId</code> 4.
+
+If the <code>entryId</code> is set to 0, the first returned item will be the latest blog entry of the given <code>author</code>.
+
+```JAVA
+List<BlogEntry> blogEntries = steemApiWrapper.getBlogEntries(new AccountName("dez1337"), 0, (short) 2);
+```
+
+So if a user has 50 blog entries and this method is called with an <code>entryId</code> set to 0 and a <code>limit</code> of 2, the returned list will contain the blog entries with the <code>entryId</code>s 50 and 49.
+
 
 [Back to TOC](#toc)
 
 <a name="getBlog" />
 
 ### getBlog
+This method is like the <a name="getBlogEntries">getBlogEntries</> method, but instead of the <code>author</code> and the <code>permlink</code>, it contains the whole content of the post.
+
+```JAVA
+List<CommentBlogEntry> blog = steemApiWrapper.getBlog(new AccountName("dez1337"), 0, (short) 10);
+```
+
+The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
 
 [Back to TOC](#toc)
 
@@ -84,7 +111,21 @@ Use this method to find out if an account is following another one or get a list
 ### getAccountReputations
 This next method can be used to get the reputation for one or more accounts. 
 
-Parameters
+The method requires an account name pattern and the number of results Steem should return.
+
+```JAVA
+List<AccountReputation> accountReputations = steemApiWrapper
+                .getAccountReputations(new AccountName("dez1337"), 0);
+```
+
+The method returns an account name that matches the most with the given account name pattern and the reputation of this account. The sample above would return the reputation from <i>dez1337</i>, because this account has a 100% match with the given account name pattern "dez1337".
+
+```JAVA
+List<AccountReputation> accountReputations = steemApiWrapper
+                .getAccountReputations(new AccountName("dez1337"), 1);
+```
+
+This sample would return the reputation for <i>dez1337</i>, but also add a second account <i>dez243</i> to the result, because <i>dez243</i> is the account that has the second most accordance with the given account name pattern.
 
 [Back to TOC](#toc)
 
