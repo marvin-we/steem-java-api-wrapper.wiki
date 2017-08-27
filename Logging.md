@@ -1,4 +1,4 @@
-<i>This article describes how to enable logging for SteemJ and projects based on SteemJ.</i>
+This article describes how to enable logging for SteemJ and projects based on SteemJ.
 
 <a name="toc"/>
 
