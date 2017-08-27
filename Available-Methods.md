@@ -34,49 +34,49 @@ The <i>follow_api</i> covers all api calls related to blogs, feeds, and followes
 
 <a name="getFollowers" />
 
-#getFollowers
+### getFollowers
 
 [Back to TOC](#toc)
 
 <a name="getFollowing" />
 
-#getFollowing
+### getFollowing
 
 [Back to TOC](#toc)
 
 <a name="getFollowCount" />
 
-#getFollowCount
+### getFollowCount
 
 [Back to TOC](#toc)
 
 <a name="getFeedEntries" />
 
-#getFeedEntries
+### getFeedEntries
 
 [Back to TOC](#toc)
 
 <a name="getFeed" />
 
-#getFeed
+### getFeed
 
 [Back to TOC](#toc)
 
 <a name="getBlogEntries" />
 
-#getBlogEntries
+### getBlogEntries
 
 [Back to TOC](#toc)
 
 <a name="getBlog" />
 
-#getBlog
+### getBlog
 
 [Back to TOC](#toc)
 
 <a name="getAccountReputations" />
 
-#getAccountReputations
+### getAccountReputations
 This next method can be used to get the reputation for one or more accounts. 
 
 Parameters
@@ -85,13 +85,13 @@ Parameters
 
 <a name="getRebloggedBy" />
 
-#getRebloggedBy
+### getRebloggedBy
 
 [Back to TOC](#toc)
 
 <a name="getBlogAuthors" />
 
-#getBlogAuthors
+### getBlogAuthors
 
 [Back to TOC](#toc)
 
