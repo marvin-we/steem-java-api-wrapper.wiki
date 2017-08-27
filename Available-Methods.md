@@ -39,16 +39,32 @@ The <i>follow_api</i> covers all api calls related to blogs, feeds, and follower
 <a name="getFollowers" />
 
 ### getFollowers
-Use this method to find out if an account is following another one or get a list of all followers of an account.
+Use this method to get a list of account names which the <code>following</code> account is followed by.
+
+Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollower</code> parameter which can be used to only receive accounts that the <code>following</code> account followed or muted after he or she followed or muted the <code>startFollower</code> account.
+
+```JAVA
+List<FollowApiObject> followers = steemApiWrapper.getFollowers(new AccountName("dez1337"),
+                new AccountName("good-karma"), FollowType.BLOG, (short) 10);
+```
+
+The sample above will return up to 10 account names <i>dez1337</i> is followed by (<code>FollowType.Blog</code>) since <i>good-karma</i> has followed <i>dez1337</i>.
+
+```JAVA
+List<FollowApiObject> followers = steemApiWrapper.getFollowers(new AccountName("dez1337"),
+                new AccountName(""), FollowType.BLOG, (short) 10);
+```
+
+The sample above will return up to 10 account names <i>dez1337</i> is followed by.
 
 [Back to TOC](#toc)
 
 <a name="getFollowing" />
 
 ### getFollowing
-Use this method to get a list of account names which the <code>following</code> account follows. 
+Use this method to get a list of account names which the <code>follower</code> account follows. 
 
-Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollowing</code> parameter which can be used to only receive accounts that the <code>following</code> account followed or muted after he or she followed or muted the <code>startFollowing</code> account.
+Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollowing</code> parameter which can be used to only receive accounts that the <code>follower</code> account followed or muted after he or she followed or muted the <code>startFollowing</code> account.
 
 ```JAVA
 List<FollowApiObject> following = steemApiWrapper.getFollowing(new AccountName("dez1337"),
