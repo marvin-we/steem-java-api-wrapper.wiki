@@ -141,7 +141,7 @@ This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but 
 List<FeedEntry> feedEntries = steemApiWrapper.getFeedEntries(new AccountName("dez1337"), 0, (short) 100);
 ```
 
-So that the sample above returns the latest 100 posts of <i>dez1337</>s feed.
+So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed.
 
 [Back to TOC](#toc)
 
@@ -154,7 +154,7 @@ This method is like the <a name="getBlog">getBlog</a> method, but instead of ret
 List<CommentFeedEntry> feed = steemApiWrapper.getFeed(new AccountName("dez1337"), 0, (short) 100);
 ```
 
-So that the sample above returns the latest 100 posts of <i>dez1337</>s feed including the whole content of each post.
+So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed including the whole content of each post.
 
 [Back to TOC](#toc)
 
