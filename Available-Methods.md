@@ -15,29 +15,83 @@ The node needs to enable those plugins
 ## Block statistics
 
 ## Follow API
+The <i>follow_api</i> covers all api calls related to blogs, feeds, and followes.
 
-get_followers
+<a name="toc"/>
+
+<b>TOC</b><br>
+* [getFollowers](#getFollowers)
+* [getFollowing](#getFollowing)
+* [getFollowCount](#getFollowCount)
+* [getFeedEntries](#getFeedEntries)
+* [getFeed](#getFeed)
+* [getBlogEntries](#getBlogEntries)
+* [getBlog](#getBlog)
+* [getAccountReputations](#getAccountReputations)
+* [getRebloggedBy](#getRebloggedBy)
+* [getBlogAuthors](#getBlogAuthors)
 
 
-get_following
+<a name="getFollowers" />
 
+#getFollowers
 
-get_follow_count
+[Back to TOC](#toc)
 
+<a name="getFollowing" />
 
-get_feed_entries
+#getFollowing
 
+[Back to TOC](#toc)
 
-get_feed
+<a name="getFollowCount" />
 
+#getFollowCount
 
-get_blog_entries
+[Back to TOC](#toc)
 
-get_blog
+<a name="getFeedEntries" />
 
+#getFeedEntries
+
+[Back to TOC](#toc)
+
+<a name="getFeed" />
+
+#getFeed
+
+[Back to TOC](#toc)
+
+<a name="getBlogEntries" />
+
+#getBlogEntries
+
+[Back to TOC](#toc)
+
+<a name="getBlog" />
+
+#getBlog
+
+[Back to TOC](#toc)
+
+<a name="getAccountReputations" />
+
+#getAccountReputations
 This next method can be used to get the reputation for one or more accounts. 
 
 Parameters
 
+[Back to TOC](#toc)
 
-get_account_reputations
+<a name="getRebloggedBy" />
+
+#getRebloggedBy
+
+[Back to TOC](#toc)
+
+<a name="getBlogAuthors" />
+
+#getBlogAuthors
+
+[Back to TOC](#toc)
+
