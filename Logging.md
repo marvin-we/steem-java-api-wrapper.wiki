@@ -1,9 +1,21 @@
 <i>This article describes how to enable logging for SteemJ and projects based on SteemJ.</i>
 
+<a name="toc"/>
+
+<b>TOC</b><br>
+* [Introduction](#introduction)
+* [Example Configuration](#exampleConfiguration)
+
+<a name="introduction" />
+
 # Introduction
 Prior to SteemJ version 0.4.0, SteemJ was shipped with a logging framework implementation. As this is a bad practice for several reasons, SteemJ 0.4.0 removed this implementation and allows you to configure the logging on your own. 
 
 To achieve this, SteemJ only contains the <i>slf4j-api</i> and expects you, to add the slf4j implementation of your choice to your project. A list of the most common implementations can be found at [www.slf4j.org/manual](https://www.slf4j.org/manual.html), while you can find a lot more in the "vastness of the internet".
+
+[Back to TOC](#toc)
+
+<a name="exampleConfiguration" />
 
 # Example Configuration
 One good example of an alternative slf4j implementation is <b>log4j-slf4j-impl</b>, which implements the slf4j-api and adds the powerfull configuration options of log4j2. 
@@ -56,3 +68,5 @@ The configuration above would append all log messages of:
 to the console, while ignoring all other log messages, because no logger is defined for <i>Root</i>.
 
 If you want to use log4j2 in your project too, you should have a look at the [official documentation](https://logging.apache.org/log4j/2.0/manual/configuration.html) to find detailed configuration examples.
+
+[Back to TOC](#toc)
