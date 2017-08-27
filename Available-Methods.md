@@ -27,10 +27,10 @@ The <i>follow_api</i> covers all api calls related to blogs, feeds, and followes
 * [getFollowers](#getFollowers)
 * [getFollowing](#getFollowing)
 * [getFollowCount](#getFollowCount)
-* [getFeedEntries](#getFeedEntries)
-* [getFeed](#getFeed)
 * [getBlogEntries](#getBlogEntries)
 * [getBlog](#getBlog)
+* [getFeedEntries](#getFeedEntries)
+* [getFeed](#getFeed)
 * [getAccountReputations](#getAccountReputations)
 * [getRebloggedBy](#getRebloggedBy)
 * [getBlogAuthors](#getBlogAuthors)
@@ -52,18 +52,6 @@ Use this method to find out if an account is following another one or get a list
 <a name="getFollowCount" />
 
 ### getFollowCount
-
-[Back to TOC](#toc)
-
-<a name="getFeedEntries" />
-
-### getFeedEntries
-
-[Back to TOC](#toc)
-
-<a name="getFeed" />
-
-### getFeed
 
 [Back to TOC](#toc)
 
@@ -96,13 +84,34 @@ So if a user has 50 blog entries and this method is called with an <code>entryId
 <a name="getBlog" />
 
 ### getBlog
-This method is like the <a name="getBlogEntries">getBlogEntries</> method, but instead of the <code>author</code> and the <code>permlink</code>, it contains the whole content of the post.
+This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but instead of the <code>author</code> and the <code>permlink</code>, it contains the whole content of the post.
 
 ```JAVA
 List<CommentBlogEntry> blog = steemApiWrapper.getBlog(new AccountName("dez1337"), 0, (short) 10);
 ```
 
 The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
+
+[Back to TOC](#toc)
+
+<a name="getFeedEntries" />
+
+### getFeedEntries
+This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but instead of returning blog entries, the <code>getFeedEntries</code> method returns the feed of the given <code>account</code>.
+
+
+[Back to TOC](#toc)
+
+<a name="getFeed" />
+
+### getFeed
+This method is like the <a name="getBlog">getBlog</a> method, but instead of returning a blog, the method will return the feed of the given <code>account</code>.
+
+```JAVA
+List<CommentFeedEntry> feed = steemApiWrapper.getFeed(new AccountName("dez1337"), 0, (short) 100);
+```
+
+So that the sample above returns the latest 100 posts of <i>dez1337</>s feed including the whole content of each post.
 
 [Back to TOC](#toc)
 
