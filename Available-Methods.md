@@ -91,6 +91,16 @@ Parameters
 <a name="getRebloggedBy" />
 
 ### getRebloggedBy
+Use this method to find out, which user have resteemed a specific post.
+
+The method requires the author of the post and its permanent link, so a method call could look like this:
+
+```JAVA
+List<AccountName> accountNames = steemApiWrapper.getRebloggedBy(new AccountName("dez1337"),
+                "steemj-v0-2-6-has-been-released-update-11");
+```
+
+The result of this call is a list of account names which have resteemed the given post.
 
 [Back to TOC](#toc)
 
