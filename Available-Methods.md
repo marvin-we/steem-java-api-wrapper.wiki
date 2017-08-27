@@ -78,7 +78,6 @@ List<BlogEntry> blogEntries = steemApiWrapper.getBlogEntries(new AccountName("de
 
 So if a user has 50 blog entries and this method is called with an <code>entryId</code> set to 0 and a <code>limit</code> of 2, the returned list will contain the blog entries with the <code>entryId</code>s 50 and 49.
 
-
 [Back to TOC](#toc)
 
 <a name="getBlog" />
@@ -99,6 +98,11 @@ The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
 ### getFeedEntries
 This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but instead of returning blog entries, the <code>getFeedEntries</code> method returns the feed of the given <code>account</code>.
 
+```JAVA
+List<FeedEntry> feedEntries = steemApiWrapper.getFeedEntries(new AccountName("dez1337"), 0, (short) 100);
+```
+
+So that the sample above returns the latest 100 posts of <i>dez1337</>s feed.
 
 [Back to TOC](#toc)
 
