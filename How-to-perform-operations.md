@@ -37,9 +37,10 @@ Transaction transaction = new Transaction();
 transaction.setExpirationDate("2016-04-06T08:29:27UTC");
 // Define in which block the transaction should be added. In most cases this is the next available block which can be asked using the following lines:
 GlobalProperties globalProperties = steemApiWrapper.getDynamicGlobalProperties();
-int refBlockNum = (globalProperties.getHeadBlockNumber() & 0xFFFF);
-transaction.setRefBlockNum(refBlockNum);
-transaction.setRefBlockPrefix(globalProperties.getHeadBlockId());
+
+transaction.setRefBlockPrefix(globalProperties.getHeadBlockId().getHashValue());
+transaction.setRefBlockNum(globalProperties.getHeadBlockId().getNumberFromHash());
+
 // There is also the option to add extensions to a transaction which are currently not used by Steem and therefore not supported by SteemJ.
 // transaction.setExtensions(extensions);
 
