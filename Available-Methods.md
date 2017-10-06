@@ -1,7 +1,7 @@
 <a name="toc"/>
 
 <b>TOC</b><br>
-* Follow API
+* [Follow API](#followAPI)
 
 ## Database API
 
@@ -17,6 +17,8 @@ The node needs to enable those plugins
 ## Block Info 
 
 ## Block statistics
+
+<a name="followAPI" />
 
 ## Follow API
 The <i>follow_api</i> covers all api calls related to blogs, feeds, and followers.
