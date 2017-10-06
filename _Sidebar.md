@@ -4,7 +4,7 @@
    * [Logging](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Logging)
    * [Configuration Options](https://github.com/marvin-we/steem-java-api-wrapper/wiki/SteemJConfig)
    * [Available Methods](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Available-Methods)
-   * [Transaction Builder](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Transaction-Builder)
+   * [Operations](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Operations)
    * [Getting Notifications](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Get-Notifications)
    * [UseCases and Examples](https://github.com/marvin-we/steem-java-api-wrapper/wiki/UseCases-and-Examples)
 * [Expert section](https://github.com/marvin-we/steem-java-api-wrapper/wiki/home)
