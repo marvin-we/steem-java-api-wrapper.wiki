@@ -3,13 +3,20 @@ This page explains some additional features offered by SteemJ and provides some 
 <a name="toc"/>
 
 <b>TOC</b><br>
-* [Transaction Builder](#transactionBuilder)
+* [Recover Private Keys From Your Password](#recoverPrivateKeys)
 * [Key Generator](#keyGenerator)
 
-<a name="transactionBuilder" />
+<a name="recoverPrivateKeys" />
 
-# Transaction Builder
-Will come soon
+# Recover Private Keys From Your Password
+
+Getting your private keys using the Steemit.com Web-Interface can be hard and frustrating as a lot of questions at Steemit.com have shown in the past.
+
+Because of that, SteemJ implements the `getPrivateKeyFromPassword` method which is already known from the Steemd-CLI-Wallet. This method allows you to regenerate your private posting, active and owner key from your Steemit.com password.
+
+```JAVA
+steemJ.getPrivateKeyFromPassword(new AccountName("dez1337"), PrivateKeyType.ACTIVE, "YOUR_STEEMIT_PASSWORD");
+```
 
 <a name="keyGenerator" />
 
