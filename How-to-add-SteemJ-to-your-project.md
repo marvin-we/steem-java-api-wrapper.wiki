@@ -21,8 +21,8 @@ To add SteemJ to your Maven project simply add the following dependency in your 
 [...]
 <dependency>
   <groupId>eu.bittrade.libs</groupId>
-  <artifactId>steem-api-wrapper</artifactId>
-  <version>0.3.0</version>
+  <artifactId>steemj-core</artifactId>
+  <version>0.4.0pr1</version>
 </dependency>
 [...]
 ```
@@ -36,7 +36,7 @@ To add SteemJ to your Ivy project simply add the following dependency in your <i
 
 ```XML
 [...]
-<dependency org="eu.bittrade.libs" name="steem-api-wrapper" rev="0.3.0" />
+<dependency org="eu.bittrade.libs" name="steemj-core" rev="0.4.0pr1" />
 [...]
 ```
 
@@ -49,7 +49,7 @@ To add SteemJ to your Gradle project simply add the following dependency in your
 
 ```GRADLE
 [...]
-compile 'eu.bittrade.libs:steem-api-wrapper:0.3.0'
+compile 'eu.bittrade.libs:steemj-core:0.4.0pr1'
 [...]
 ```
 
@@ -62,7 +62,7 @@ To add SteemJ to your Scala project simply add the following code to your projec
 
 ```SCALA
 [...]
-libraryDependencies += "eu.bittrade.libs" % "steem-api-wrapper" % "0.3.0"
+libraryDependencies += "eu.bittrade.libs" % "steemj-core" % "0.4.0pr1"
 [...]
 ```
 
@@ -75,7 +75,7 @@ To add SteemJ to your Groovy project the dependency manager Grape can be used. S
 
 ```GROOVY
 [...]
-@Grab(group='eu.bittrade.libs', module='steem-api-wrapper', version='0.3.0')
+@Grab(group='eu.bittrade.libs', module='steemj-core', version='0.4.0pr1')
 [...]
 ```
 
@@ -88,7 +88,7 @@ To add SteemJ to your Ivy project simply add the following dependency in your <i
 
 ```CLJ
 [...]
-[eu.bittrade.libs/steem-api-wrapper "0.3.0"]
+[eu.bittrade.libs/steemj-core "0.4.0pr1"]
 [...]
 ```
 
@@ -97,6 +97,6 @@ To add SteemJ to your Ivy project simply add the following dependency in your <i
 <a name="download" />
 
 # Download
-If you have a good reason to do not use a build management / dependency management tool, you can also download the JAR on your own and add it to the classpath. The JAR should be added to every single on the [release page](https://github.com/marvin-we/steem-java-api-wrapper/releases) and can also be found on several Maven Reposirtory pages like [mvnrepository.com](https://mvnrepository.com/artifact/eu.bittrade.libs/steem-api-wrapper).
+If you have a good reason to do not use a build management / dependency management tool, you can also download the JAR on your own and add it to the classpath. The JAR should be added to every single on the [release page](https://github.com/marvin-we/steem-java-api-wrapper/releases) and can also be found on several Maven Reposirtory pages like [mvnrepository.com](https://mvnrepository.com/artifact/eu.bittrade.libs/steemj-core).
 
 [Back to TOC](#toc)
