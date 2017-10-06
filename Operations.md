@@ -1,3 +1,5 @@
+<b>Attention:</b> <i> The method shown below have been introduced with SteemJ version 0.4.0 and will not be available in older versions. </i>
+
 <a name="toc"/>
 
 <b>TOC</b><br>
