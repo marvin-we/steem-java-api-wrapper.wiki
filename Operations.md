@@ -155,6 +155,18 @@ steemJ.updatePost(new Permlink("testofsteemj040"), "Test of SteemJ 0.4.0 update 
 <a name="updateComment" />
 
 ## Update A Comment
+To update a comment the following parameters are required:
+* The `authorOfTheParentPostOrComment` (e.g. "steemj")
+* The `permlinkOfTheParentPostOrComment` (e.g. "testofsteemj040")
+* The `permlinkOfTheCommentToUpdate` (e.g. "re-steemj-testofsteemj040-1507375770184t6e18f3f6-a356-4a21-8591-b0da5a6b78fduid")
+* The new `content` (e.g. "Updated the comment")
+* The `tags` you want to use (e.g. "steemit", "steem", "steemj") - You have to use between one and five tags. <b>Attention</b> The first tag is used by Steem to identify the original post and therefore is not allowed to change.
+
+```Java
+steemJ.updateComment(new AccountName("steemj"), new Permlink("testofsteemj040"),
+                    new Permlink("re-steemj-testofsteemj040-1507375770184t6e18f3f6-a356-4a21-8591-b0da5a6b78fduid"),
+                    "Updated the comment", new String[] { "test", "dontvote" });
+```
 
 [Back to TOC](#toc)
 
