@@ -1,3 +1,17 @@
+The central entry point to work with the API methods shown below is a `SteemJ` instance.
+
+You can simply configure and create an instance like this.
+
+```JAVA
+SteemJConfig myConfig = SteemJConfig.getInstance();
+myConfig.setDefaultAccount(new AccountName("steemj"));
+
+try {
+   // Create a new apiWrapper with your config object.
+   SteemJ steemJ = new SteemJ();
+   [...]
+```
+
 <a name="toc"/>
 
 <b>TOC</b><br>
