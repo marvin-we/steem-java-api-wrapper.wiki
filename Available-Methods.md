@@ -60,14 +60,14 @@ Use this method to get a list of account names which the <code>following</code> 
 Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollower</code> parameter which can be used to only receive accounts that the <code>following</code> account followed or muted after he or she followed or muted the <code>startFollower</code> account.
 
 ```JAVA
-List<FollowApiObject> followers = steemApiWrapper.getFollowers(new AccountName("dez1337"),
+List<FollowApiObject> followers = steemJ.getFollowers(new AccountName("dez1337"),
                 new AccountName("good-karma"), FollowType.BLOG, (short) 10);
 ```
 
 The sample above will return up to 10 account names <i>dez1337</i> is followed by (<code>FollowType.Blog</code>) since <i>good-karma</i> has followed <i>dez1337</i>.
 
 ```JAVA
-List<FollowApiObject> followers = steemApiWrapper.getFollowers(new AccountName("dez1337"),
+List<FollowApiObject> followers = steemJ.getFollowers(new AccountName("dez1337"),
                 new AccountName(""), FollowType.BLOG, (short) 10);
 ```
 
@@ -83,14 +83,14 @@ Use this method to get a list of account names which the <code>follower</code> a
 Steem offers some filter creteria for this method. As usual, Steem allows to limit the number of results using the <code>limit</code> parameter. Beside that it is also possible to differ between <b>mute</b>s and <b>follow</b>s using the  <code>type</code> parameter. The last filter option is the <code>startFollowing</code> parameter which can be used to only receive accounts that the <code>follower</code> account followed or muted after he or she followed or muted the <code>startFollowing</code> account.
 
 ```JAVA
-List<FollowApiObject> following = steemApiWrapper.getFollowing(new AccountName("dez1337"),
+List<FollowApiObject> following = steemJ.getFollowing(new AccountName("dez1337"),
                 new AccountName("good-karma"), FollowType.BLOG, (short) 10);
 ```
 
 The sample above will return up to 10 account names <i>dez1337</i> has followed (<code>FollowType.Blog</code>) after he followed <i>good-karma</i>.
 
 ```JAVA
-List<FollowApiObject> following = steemApiWrapper.getFollowing(new AccountName("dez1337"),
+List<FollowApiObject> following = steemJ.getFollowing(new AccountName("dez1337"),
                 new AccountName(""), FollowType.BLOG, (short) 10);
 ```
 
@@ -104,7 +104,7 @@ The sample above will return up to 10 account names <i>dez1337</i> is following.
 Use this method to get the amount of accounts following the given <code>account</code> and the number of accounts this <code>account</code> follows.
 
 ```JAVA
-FollowCountApiObject followCount = steemApiWrapper.getFollowCount(new AccountName("dez1337"));
+FollowCountApiObject followCount = steemJ.getFollowCount(new AccountName("dez1337"));
 ```
 The sample call above will return the number of accounts following <i>dez1337</i> and the number of accounts <i>dez1337</i> is following.
 
@@ -120,7 +120,7 @@ Each blog entry of an <code>author</code> (resteemed or posted on his/her own) h
 Steem allows to use the <code>entryId</code> as a search criteria: The first entry of the returned list is the blog entry with the given <code>entryId</code>. Beside that, the <code>limit</code> can be used to limit the number of results.
 
 ```JAVA
-List<BlogEntry> blogEntries = steemApiWrapper.getBlogEntries(new AccountName("dez1337"), 5, (short) 2);
+List<BlogEntry> blogEntries = steemJ.getBlogEntries(new AccountName("dez1337"), 5, (short) 2);
 ```
 
 So if the method is called with <code>entryId</code> set to 5 and the <code>limit</code> is set to 2, the returned list will contain 2 entries: The first one is the blog entry with <code>entryId</code> of 5, the second one has the <code>entryId</code> 4.
@@ -128,7 +128,7 @@ So if the method is called with <code>entryId</code> set to 5 and the <code>limi
 If the <code>entryId</code> is set to 0, the first returned item will be the latest blog entry of the given <code>author</code>.
 
 ```JAVA
-List<BlogEntry> blogEntries = steemApiWrapper.getBlogEntries(new AccountName("dez1337"), 0, (short) 2);
+List<BlogEntry> blogEntries = steemJ.getBlogEntries(new AccountName("dez1337"), 0, (short) 2);
 ```
 
 So if a user has 50 blog entries and this method is called with an <code>entryId</code> set to 0 and a <code>limit</code> of 2, the returned list will contain the blog entries with the <code>entryId</code>s 50 and 49.
@@ -141,7 +141,7 @@ So if a user has 50 blog entries and this method is called with an <code>entryId
 This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but instead of the <code>author</code> and the <code>permlink</code>, it contains the whole content of the post.
 
 ```JAVA
-List<CommentBlogEntry> blog = steemApiWrapper.getBlog(new AccountName("dez1337"), 0, (short) 10);
+List<CommentBlogEntry> blog = steemJ.getBlog(new AccountName("dez1337"), 0, (short) 10);
 ```
 
 The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
@@ -154,7 +154,7 @@ The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
 This method is like the <a name="getBlogEntries">getBlogEntries</a> method, but instead of returning blog entries, the <code>getFeedEntries</code> method returns the feed of the given <code>account</code>.
 
 ```JAVA
-List<FeedEntry> feedEntries = steemApiWrapper.getFeedEntries(new AccountName("dez1337"), 0, (short) 100);
+List<FeedEntry> feedEntries = steemJ.getFeedEntries(new AccountName("dez1337"), 0, (short) 100);
 ```
 
 So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed.
@@ -167,7 +167,7 @@ So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed.
 This method is like the <a name="getBlog">getBlog</a> method, but instead of returning a blog, the method will return the feed of the given <code>account</code>.
 
 ```JAVA
-List<CommentFeedEntry> feed = steemApiWrapper.getFeed(new AccountName("dez1337"), 0, (short) 100);
+List<CommentFeedEntry> feed = steemJ.getFeed(new AccountName("dez1337"), 0, (short) 100);
 ```
 
 So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed including the whole content of each post.
@@ -182,14 +182,14 @@ This next method can be used to get the reputation for one or more accounts.
 The method requires an account name pattern and the number of results Steem should return.
 
 ```JAVA
-List<AccountReputation> accountReputations = steemApiWrapper
+List<AccountReputation> accountReputations = steemJ
                 .getAccountReputations(new AccountName("dez1337"), 0);
 ```
 
 The method returns an account name that matches the most with the given account name pattern and the reputation of this account. The sample above would return the reputation from <i>dez1337</i>, because this account has a 100% match with the given account name pattern "dez1337".
 
 ```JAVA
-List<AccountReputation> accountReputations = steemApiWrapper
+List<AccountReputation> accountReputations = steemJ
                 .getAccountReputations(new AccountName("dez1337"), 1);
 ```
 
@@ -205,7 +205,7 @@ Use this method to find out, which user have resteemed a specific post.
 The method requires the author of the post and its permanent link, so a method call could look like this:
 
 ```JAVA
-List<AccountName> accountNames = steemApiWrapper.getRebloggedBy(new AccountName("dez1337"),
+List<AccountName> accountNames = steemJ.getRebloggedBy(new AccountName("dez1337"),
                 "steemj-v0-2-6-has-been-released-update-11");
 ```
 
@@ -221,7 +221,7 @@ Use this method to find out, how many blog entries of which authors have been pu
 The method only requires an account name of the blog owner to analzse, so a method call could look like this.
 
 ```JAVA
-List<PostsPerAuthorPair> blogAuthors = steemApiWrapper.getBlogAuthors(new AccountName("dez1337"));
+List<PostsPerAuthorPair> blogAuthors = steemJ.getBlogAuthors(new AccountName("dez1337"));
 ```
 
 And would return a list of pairs, while earch pair consists of an author name and the number of blog entries that <i>dez1337</i> has resteemed from this author. 
