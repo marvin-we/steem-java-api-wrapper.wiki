@@ -56,7 +56,7 @@ Now you can use the methods described below.
 
 [Back to TOC](#toc)
 
-<a name="unfollow" />
+<a name="unFollow" />
 
 ## Unfollow Someone
 
