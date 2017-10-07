@@ -22,5 +22,5 @@ The last thing you need to do is to make the Steem Node and SteemJ aware of your
 
 ```Java
 MyCustomCallback myCallback = new MyCustomCallback();
-steemApiWrapper.setBlockAppliedCallback(myCallback);
+steemJ.setBlockAppliedCallback(myCallback);
 ```
