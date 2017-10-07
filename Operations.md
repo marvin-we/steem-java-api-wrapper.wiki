@@ -136,6 +136,19 @@ steemJ.createComment(new AccountName("steemj"), new Permlink("testofsteemj040"),
 <a name="updatePost" />
 
 ## Update A Post
+Updating a post requires you to provide the original permlink of the post so the Steem Node knows that you want to update an existing post:
+* The 'permlinkOfThePostToUpdate' (e.g. "testofsteemj040")
+
+<b>Attention</b> It the permlink is not configured currently, SteemJ could accedently create a new post instead of updating an existing one.
+
+Beside that you pretty much define the same parameters than you do for a normal `post` operation:
+* The `title` of the post (e.g. "Test of SteemJ 0.4.0 update method")
+* The `content` of the post (e.g. "I do not like the old article")
+* The `tags` you want to use (e.g. "steemit", "steem", "steemj") - You have to use between one and five tags. <b>Attention</b> The first tag is used by Steem to identify the original post and therefore is not allowed to change.
+
+```Java
+steemJ.updatePost(new Permlink("testofsteemj040"), "Test of SteemJ 0.4.0 update method", "I do not like the old article", new String[] { "test", "dontvote" });
+```
 
 [Back to TOC](#toc)
 
