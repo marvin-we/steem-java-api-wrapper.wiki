@@ -6,15 +6,21 @@ SteemJ comes with a common default configuration if you instantiate it which may
 * [SteemJConfig Basics](#steemJConfigBasics)<br> 
 * [Configuration Examples](#configurationExamples)<br> 
   * [Steem Node Endpoint](#steemNodeEndpoint)<br> 
-  * [Timeout](#timeout)<br> 
+  * [Response Timeout](#responseTimeout)<br> 
+  * [Socket Timeout](#socketTimeout)<br> 
   * [Date Time Pattern](#dateTimePattern)<br>  
   * [Maximum Expiration Date](#maximumExpirationDate)<br> 
   * [Credentials](#credentials)<br> 
   * [Disable SSL Verification](#disableSSLVerification)<br> 
+  * [Default Account](#defaultAccount)<br> 
   * [Private Keys](#privateKeys)<br> 
   * [Encoding Charset](#encodingCharset)<br> 
+  * [Steemit Address Prefix](#steemitAddressPrefix)<br> 
+  * [Chain ID](#chainId)<br> 
+  * [SteemJ Weight](#steemjWeight)<br> 
 * [System Properties](#systemProperties)<br> 
    * [Credentials](#envCredentials)<br> 
+   * [Default Account](#envDefaultAccount)<br> 
    * [Private Keys](#envPrivateKeys)<br> 
 
 <a name="steemJConfigBasics">
@@ -53,13 +59,13 @@ try {
 
 [Back to TOC](#toc)
 
-<a name="timeout" />
+<a name="responseTimeout" />
 
-## Timeout
+## Response Timeout
 To avoid that unanswered requests block your application forever, SteemJ has a build in Timeout mechanism. By default the Steem Node has to answer in 1 second, otherwise a TimeoutException will be thrown. If you have a slow internet connection or working with a huge dataset you can increase the timeout like shown in the example below.
 
 ```JAVA
-myConfig.setTimeout(100000L);
+myConfig.setResponseTimeout(100000L);
 ```
 
 Or disale it completly.
@@ -67,6 +73,25 @@ Or disale it completly.
 ```JAVA
 myConfig.setTimeout(0L);
 ```
+
+[Back to TOC](#toc)
+
+<a name="socketTimeout" />
+
+## Socket Timeout
+By default SteemJ will close an unused connection after 1 minute of inactivity and reconnect if the connection is used again. Some users reported that one minute is not enough so the `socketTimeout` parameter has been introduced. This parameter allows you to define when an idle connection should be closed.
+
+```JAVA
+myConfig.setSocketTimeout(100000L);
+```
+
+The timeout can also be disabled by setting it to `0`.
+
+```JAVA
+myConfig.setSocketTimeout(0L);
+```
+
+Please be informed that this only effects the SteemJ timeout. If the node itself has an idle timeout configured the connection will still be closed. Therefore, SteemJ comes with a reconnect mechanism that will also protected the connection in case of a node closing the connection.
 
 [Back to TOC](#toc)
 
@@ -108,8 +133,8 @@ myConfig.setMaximumExpirationDateOffset(40000L);
 The owner of a Steem Node is able to protect API plugins by denying ananoumous access. If you are connected to a node whose APIs are protected you can add the required credentials using the sample below.
 
 ```JAVA
-myConfig.setAccountName(new AccountName("userallowedtoaccessapi"));
-myConfig.setPassword("mypassword".toCharArray());
+myConfig.setApiUsername(new AccountName("userallowedtoaccessapi"));
+myConfig.setApiPassword("mypassword".toCharArray());
 ```
 
 [Back to TOC](#toc)
@@ -121,6 +146,17 @@ If SteemJ is connected to a Steem Node using WSS, but a non official SSL certifi
 
 ```JAVA
 myConfig.setSslVerificationDisabled(true);
+```
+
+[Back to TOC](#toc)
+
+<a name="defaultAccount" />
+
+## Default Account
+To simplify `Operations` SteemJ allows to define a default account that will always be used for [Simplified Operations](https://github.com/marvin-we/steem-java-api-wrapper/wiki/Operations).
+
+```JAVA
+myConfig.setDefaultAccount(new AccountName("steemj");
 ```
 
 [Back to TOC](#toc)
@@ -165,6 +201,39 @@ myConfig.setEncodingCharset(StandardCharsets.US_ASCII);
 
 [Back to TOC](#toc)
 
+<a name="steemitAddressPrefix" />
+
+## Steemit Address Prefix
+SteemJ is predefined to work with the Steem blockchain. However, if you work against a different blockchain or the Steem Test Net, you need to provide a different address prefix to handle keys. 
+
+```JAVA
+myConfig.setSteemitAddressPrefix(SteemitAddressPrefix.STM);
+```
+
+[Back to TOC](#toc)
+
+<a name="chainId" />
+
+## Chain ID
+SteemJ is predefined to work with the Steem blockchain. However, if you work against a different blockchain or the Steem Test Net, you need to provide a different chain id. 
+
+```JAVA
+myConfig.setChainId("00000000000000000000000000000000");
+```
+
+[Back to TOC](#toc)
+
+<a name="steemjWeight" />
+
+## SteemJ Weight
+This option can be used to support SteemJ. If set to a value greater than 0 a `BeneficiaryRoute` will be added. The weight can be changed as shown below.
+
+```JAVA
+myConfig.setSteemJWeight((short)1000);
+```
+
+[Back to TOC](#toc)
+
 <a name="systemProperties" />
 
 # System Properties
@@ -177,22 +246,32 @@ To provide credentials SteemJ should use to login into the node, you can use fol
 
 Parameter | Description | Example
 ----------|-------------|---------
-steemj.api.accountName| The username to login | java -jar yourApp.jar -Dsteemj.api.accountName="dez1337"
+steemj.api.username| The username to login | java -jar yourApp.jar -Dsteemj.api.accountName="dez1337"
 steemj.api.password| The password to login | java -jar yourApp.jar -Dsteemj.api.password="secretPassword123"
+
+[Back to TOC](#toc)
+
+<a name="envDefaultAccount" />
+
+## Default Account
+To set the default account using a System property, set the following parameter.
+
+Parameter | Description | Example
+----------|-------------|---------
+steemj.default.account | The default account | java -jar yourApp.jar -Dsteemj.default.account="dez1337"
 
 [Back to TOC](#toc)
 
 <a name="envPrivateKeys" />
 
 ## Private Keys
-
-Beside your credentials you can also provide your keys through system properties.
+Beside your credentials you can also provide the keys of the default account through system properties.
 
 Parameter | Description | Example
 ----------|-------------|---------
-steemj.key.active| The username to login | java -jar yourApp.jar -Dsteemj.key.active="5JpbHHrEkoLsxNcddo5YaTgtmgDegTcjk8i7BDPiTbMefrPnjWK"
-steemj.key.posting| The password to login | java -jar yourApp.jar -Dsteemj.key.posting="5J6a9B9H1rBC9XsxHUrv9Eu98cG4MaZPuaMk6LBfMSDGyk5SoiP"
-steemj.key.owner| The password to login | java -jar yourApp.jar -Dsteemj.key.owner ="5JhxZZ6oGwFm2egPWyy21DWvroSoUur33sEHBamobDdSmhPN9U4"
-steemj.key.memo| The password to login | java -jar yourApp.jar -Dsteemj.key.memo="5Hw3qRsC3f9yLtVazZpA8LyCUozBJq5aQv9tNNnz8fcg8BqoAWw"
+steemj.default.account.posting.key| The private posting key of the default account | java -jar yourApp.jar -Dsteemj.default.account.posting.key="5JpbHHrEkoLsxNcddo5YaTgtmgDegTcjk8i7BDPiTbMefrPnjWK"
+steemj.default.account.active.key| The private active key of the default account | java -jar yourApp.jar -Dsteemj.default.account.active.key="5J6a9B9H1rBC9XsxHUrv9Eu98cG4MaZPuaMk6LBfMSDGyk5SoiP"
+steemj.default.account.owner.key| The private ownerkey of the default account | java -jar yourApp.jar -Dsteemj.default.account.owner.key ="5JhxZZ6oGwFm2egPWyy21DWvroSoUur33sEHBamobDdSmhPN9U4"
+steemj.default.account.memo.key| The private memo key of the default account | java -jar yourApp.jar -Dsteemj.default.account.memo.key="5Hw3qRsC3f9yLtVazZpA8LyCUozBJq5aQv9tNNnz8fcg8BqoAWw"
 
 [Back to TOC](#toc)
