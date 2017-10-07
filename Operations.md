@@ -46,7 +46,7 @@ Voting for a post or a comment requires three parameters in total:
 * The `permlink` of the post or the comment (e.g. "steem-java-api-learned-to-speak-graphene-update-5")
 * And the `weight` you want to vote with (e.g. 50% of your voting power)
 
-Now provide all three parameters to the 'vote' method of SteemJ:
+Now provide all three parameters to the `vote` method of SteemJ:
 
 ```Java
 steemJ.vote(new AccountName("dez1337"), new Permlink("steem-java-api-learned-to-speak-graphene-update-5"), (short) 50);
@@ -61,7 +61,7 @@ To cancel the vote you just made simply provide:
 * The `author` of the post or comment to remove the vote from (e.g. "dez1337")
 * The `permlink` of the post or the comment (e.g. "steem-java-api-learned-to-speak-graphene-update-5")
 
-Now provide all three parameters to the 'cancelVote' method of SteemJ:
+Now provide all three parameters to the `cancelVote` method of SteemJ:
 
 ```Java
 steemJ.cancelVote(new AccountName("dez1337"), new Permlink("steem-java-api-learned-to-speak-graphene-update-5"));
@@ -105,7 +105,7 @@ Now provide all three parameters to the `createPost` method:
 steemJ.createPost("My new Post", "Test using SteemJ 0.4.0 by @dez1337 with a link to https://github.com/marvin-we/steem-java-api-wrapper and an image ![SteemJV2Logo](https://imgur.com/bIhZlYT.png).", new String[] { "steemit", "steem", "steemj" });
 ```
 
-<b>Attention</b> SteemJ will internally generate a lot of other parameters based on the given values. One of this parameters is for example the `permlink` of your new post. As this 'permlink' could be required for further actions, it is also possible to get the final `Operation` send to the Steem Node:
+<b>Attention</b> SteemJ will internally generate a lot of other parameters based on the given values. One of this parameters is for example the `permlink` of your new post. As this `permlink` could be required for further actions, it is also possible to get the final `Operation` send to the Steem Node:
 
 ```Java
 CommentOperation myNewPost = steemJ.createPost("My new Post"[...]
@@ -137,7 +137,7 @@ steemJ.createComment(new AccountName("steemj"), new Permlink("testofsteemj040"),
 
 ## Update A Post
 Updating a post requires you to provide the original permlink of the post so the Steem Node knows that you want to update an existing post:
-* The 'permlinkOfThePostToUpdate' (e.g. "testofsteemj040")
+* The `permlinkOfThePostToUpdate` (e.g. "testofsteemj040")
 
 <b>Attention</b> It the permlink is not configured currently, SteemJ could accedently create a new post instead of updating an existing one.
 
@@ -161,7 +161,7 @@ steemJ.updatePost(new Permlink("testofsteemj040"), "Test of SteemJ 0.4.0 update 
 <a name="delete" />
 
 ## Delete A Post Or A Comment
-Deleting a post or a comment is quite easy. Simply provide the 'permlink' of the post or comment you want to delete and provide this parameter to the SteemJ 'delete' method:
+Deleting a post or a comment is quite easy. Simply provide the `permlink` of the post or comment you want to delete and provide this parameter to the SteemJ `delete` method:
 
 ```Java
 steemJ.deletePostOrComment(new Permlink("testofsteemj040"));
