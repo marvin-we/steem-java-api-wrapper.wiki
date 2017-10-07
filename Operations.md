@@ -41,24 +41,53 @@ Now you can use the methods described below.
 <a name="vote" />
 
 ## Vote For A Post Or A Comment
+Voting for a post or a comment requires three parameters in total: 
+* The `author` of the post or comment to vote for (e.g. "dez1337")
+* The `permlink` of the post or the comment (e.g. "steem-java-api-learned-to-speak-graphene-update-5")
+* And the `weight` you want to vote with (e.g. 50% of your voting power)
+
+Now provide all three parameters to the 'vote' method of SteemJ:
+
+```Java
+steemJ.vote(new AccountName("dez1337"), new Permlink("steem-java-api-learned-to-speak-graphene-update-5"), (short) 50);
+```
 
 [Back to TOC](#toc)
 
 <a name="cancelVote" />
 
 ## Cancel Your Vote
+To cancel the vote you just made simply provide:
+* The `author` of the post or comment to remove the vote from (e.g. "dez1337")
+* The `permlink` of the post or the comment (e.g. "steem-java-api-learned-to-speak-graphene-update-5")
+
+Now provide all three parameters to the 'cancelVote' method of SteemJ:
+
+```Java
+steemJ.cancelVote(new AccountName("dez1337"), new Permlink("steem-java-api-learned-to-speak-graphene-update-5"));
+```
 
 [Back to TOC](#toc)
 
 <a name="follow" />
 
 ## Follow Someone
+To follow someone you only need to know the account name of the person to follow. 
+
+```Java
+steemJ.follow(new AccountName("cyriana"));
+```
 
 [Back to TOC](#toc)
 
 <a name="unFollow" />
 
 ## Unfollow Someone
+To unfollow the person again, simply call the 'unfollow' method:
+
+```Java
+steemJ.unfollow(new AccountName("cyriana"));
+```
 
 [Back to TOC](#toc)
 
