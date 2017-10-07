@@ -37,3 +37,57 @@ Now you can use the methods described below.
 * [Update A Post](#updatePost)
 * [Update A Comment](#updateComment)
 * [Delete A Post Or A Comment](#delete)
+
+<a name="vote" />
+
+## Vote For A Post Or A Comment
+
+[Back to TOC](#toc)
+
+<a name="cancelVote" />
+
+## Cancel Your Vote
+
+[Back to TOC](#toc)
+
+<a name="follow" />
+
+## Follow Someone
+
+[Back to TOC](#toc)
+
+<a name="unfollow" />
+
+## Unfollow Someone
+
+[Back to TOC](#toc)
+
+<a name="post" />
+
+## Create A Post
+
+[Back to TOC](#toc)
+
+<a name="comment" />
+
+## Create A Comment
+
+[Back to TOC](#toc)
+
+<a name="updatePost" />
+
+## Update A Post
+
+[Back to TOC](#toc)
+
+<a name="updateComment" />
+
+## Update A Comment
+
+[Back to TOC](#toc)
+
+<a name="delete" />
+
+## Delete A Post Or A Comment
+
+[Back to TOC](#toc)
