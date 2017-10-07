@@ -72,7 +72,7 @@ steemJ.cancelVote(new AccountName("dez1337"), new Permlink("steem-java-api-learn
 <a name="follow" />
 
 ## Follow Someone
-To follow someone you only need to know the account name of the person to follow. 
+To follow someone you only need to know the account name of the person to `follow`. 
 
 ```Java
 steemJ.follow(new AccountName("cyriana"));
@@ -83,7 +83,7 @@ steemJ.follow(new AccountName("cyriana"));
 <a name="unFollow" />
 
 ## Unfollow Someone
-To unfollow the person again, simply call the 'unfollow' method:
+To unfollow the person again, simply call the `unfollow` method:
 
 ```Java
 steemJ.unfollow(new AccountName("cyriana"));
@@ -94,12 +94,42 @@ steemJ.unfollow(new AccountName("cyriana"));
 <a name="post" />
 
 ## Create A Post
+To create a post some more parameters are required:
+* The `title` of the post (e.g. "My new Post")
+* The `content` of the post
+* The `tags` you want to use (e.g. "steemit", "steem", "steemj") - You have to use between one and five tags.
+
+Now provide all three parameters to the `createPost` method:
+
+```Java
+steemJ.createPost("My new Post", "Test using SteemJ 0.4.0 by @dez1337 with a link to https://github.com/marvin-we/steem-java-api-wrapper and an image ![SteemJV2Logo](https://imgur.com/bIhZlYT.png).", new String[] { "steemit", "steem", "steemj" });
+```
+
+<b>Attention</b> SteemJ will internally generate a lot of other parameters based on the given values. One of this parameters is for example the `permlink` of your new post. As this 'permlink' could be required for further actions, it is also possible to get the final `Operation` send to the Steem Node:
+
+```Java
+CommentOperation myNewPost = steemJ.createPost("My new Post"[...]
+
+System.out.println("SteemJ has generated the following Permlink for my post: " + myNewPost.getPermlink().getLink());
+```
 
 [Back to TOC](#toc)
 
 <a name="comment" />
 
 ## Create A Comment
+Writing a comment works like [writing a post](#post), but requires two additional parameters:
+* The `parentAuthor` which is the account that has written the post or comment you want to reply to (e.g. "steemj")
+* And the `parentPermlink` which is the permlink of the post or comment to reply to (e.g. "testofsteemj040")
+Beside that we still need:
+* The `content` of the post
+* And the `tags` you want to use (e.g. "steemit", "steem", "steemj") - You have to use between one and five tags.
+
+Now use the `createComment` method to reply to a post or another comment.
+
+```Java
+steemJ.createComment(new AccountName("steemj"), new Permlink("testofsteemj040"), "Example comment without a link but with a @user.", new String[] { "test" });
+```
 
 [Back to TOC](#toc)
 
@@ -118,5 +148,10 @@ steemJ.unfollow(new AccountName("cyriana"));
 <a name="delete" />
 
 ## Delete A Post Or A Comment
+Deleting a post or a comment is quite easy. Simply provide the 'permlink' of the post or comment you want to delete and provide this parameter to the SteemJ 'delete' method:
+
+```Java
+steemJ.deletePostOrComment(new Permlink("testofsteemj040"));
+```
 
 [Back to TOC](#toc)
