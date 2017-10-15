@@ -51,12 +51,37 @@ The <i>market_history_api</i> covers all api calls related to the internal Steem
 <a name="getTicker" />
 
 ### getTicker
+Use this method to receive statistic values of the internal SBD:STEEM market for the last 24 hours.  
+
+As this method does not require parameters, the call is quite simply.
+
+```JAVA
+MarketTicker marketTicker = steemJ.getTicker();
+```
+
+The call above returns a `MarketTicker` object providing information about the:
+
+* Latest price
+* Highest price
+* Lowest price
+* Steem volume,
+* SBD volume,
+* Change in percent
+
+For the last 24 hours.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 <a name="getVolume" />
 
 ### getVolume
+Use this method to get the SBD and Steem volume that has been traded in the past 24 hours at the internal SBD:STEEM market 
+
+```JAVA
+MarketVolume marketVolume = steemJ.getVolume();
+```
+
+As shown above the method has no parameter too and also the returned volumes are equal to the one returned by the [getTicker](#getTicker) method. The only difference is that the [getTicker](#getTicker) method returns price information in addition.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
