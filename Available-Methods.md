@@ -12,17 +12,39 @@ try {
    [...]
 ```
 
+The node needs to enable those plugins
+
 <a name="toc"/>
 
 <b>TOC</b><br>
+
+* [Market History API](#marketHistoryAPI)
 * [Follow API](#followAPI)
 
 ## Database API
 
-## Plugins
-The node needs to enable those plugins
 
-## Market API
+<a name="marketHistoryAPI" />
+
+## Market History API
+The <i>market_history_api</i> covers all api calls related to the internal Steem market.
+
+<a name="historyMarketToc"/>
+
+<b>Market-History-API TOC</b><br>
+* [getTicker](#getFollowers)
+* [getVolume](#getFollowing)
+* [getOrderBook](#getFollowCount)
+* [getTradeHistory](#getBlogEntries)
+* [getRecentTrades](#getBlog)
+* [getMarketHistory](#getFeedEntries)
+* [getMarketHistoryBuckets](#getFeed)
+
+<a name="getFollowers" />
+
+### getFollowers
+
+[Back to Follow-API TOC](#followToc) | [Back to TOC](#toc)
 
 ## Account by key
 
