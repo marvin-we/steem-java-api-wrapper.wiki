@@ -37,9 +37,9 @@ The node needs to enable those plugins
 ## Follow API
 The <i>follow_api</i> covers all api calls related to blogs, feeds, and followers.
 
-<a name="toc"/>
+<a name="followToc"/>
 
-<b>TOC</b><br>
+<b>Follow-API TOC</b><br>
 * [getFollowers](#getFollowers)
 * [getFollowing](#getFollowing)
 * [getFollowCount](#getFollowCount)
@@ -73,6 +73,7 @@ List<FollowApiObject> followers = steemJ.getFollowers(new AccountName("dez1337")
 
 The sample above will return up to 10 account names <i>dez1337</i> is followed by.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getFollowing" />
@@ -96,6 +97,7 @@ List<FollowApiObject> following = steemJ.getFollowing(new AccountName("dez1337")
 
 The sample above will return up to 10 account names <i>dez1337</i> is following.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getFollowCount" />
@@ -108,6 +110,7 @@ FollowCountApiObject followCount = steemJ.getFollowCount(new AccountName("dez133
 ```
 The sample call above will return the number of accounts following <i>dez1337</i> and the number of accounts <i>dez1337</i> is following.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getBlogEntries" />
@@ -133,6 +136,7 @@ List<BlogEntry> blogEntries = steemJ.getBlogEntries(new AccountName("dez1337"), 
 
 So if a user has 50 blog entries and this method is called with an <code>entryId</code> set to 0 and a <code>limit</code> of 2, the returned list will contain the blog entries with the <code>entryId</code>s 50 and 49.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getBlog" />
@@ -146,6 +150,7 @@ List<CommentBlogEntry> blog = steemJ.getBlog(new AccountName("dez1337"), 0, (sho
 
 The sample above returns the last 10 blog entries of <i>dez1337</i> blog.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getFeedEntries" />
@@ -159,6 +164,7 @@ List<FeedEntry> feedEntries = steemJ.getFeedEntries(new AccountName("dez1337"), 
 
 So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getFeed" />
@@ -172,6 +178,7 @@ List<CommentFeedEntry> feed = steemJ.getFeed(new AccountName("dez1337"), 0, (sho
 
 So that the sample above returns the latest 100 posts of <i>dez1337</i>s feed including the whole content of each post.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getAccountReputations" />
@@ -195,6 +202,7 @@ List<AccountReputation> accountReputations = steemJ
 
 This sample would return the reputation for <i>dez1337</i>, but also add a second account <i>dez243</i> to the result, because <i>dez243</i> is the account that has the second most accordance with the given account name pattern.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getRebloggedBy" />
@@ -211,6 +219,7 @@ List<AccountName> accountNames = steemJ.getRebloggedBy(new AccountName("dez1337"
 
 The result of this call is a list of account names which have resteemed the given post.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
 
 <a name="getBlogAuthors" />
@@ -234,4 +243,5 @@ good-karma: 3
 
 In this case two pairs have been returned, providing the information that <i>dez1337</i> has currently resteemed one post from <i>ausbitsbank</i> in his blog history, and three posts from <i>good-karma</i>.
 
+[Back to Follow-API TOC](#followToc)
 [Back to TOC](#toc)
