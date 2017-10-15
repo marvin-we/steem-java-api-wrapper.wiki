@@ -32,19 +32,55 @@ The <i>market_history_api</i> covers all api calls related to the internal Steem
 <a name="historyMarketToc"/>
 
 <b>Market-History-API TOC</b><br>
-* [getTicker](#getFollowers)
-* [getVolume](#getFollowing)
-* [getOrderBook](#getFollowCount)
-* [getTradeHistory](#getBlogEntries)
-* [getRecentTrades](#getBlog)
-* [getMarketHistory](#getFeedEntries)
-* [getMarketHistoryBuckets](#getFeed)
+* [getTicker](#getTicker)
+* [getVolume](#getVolume)
+* [getOrderBook](#getOrderBook)
+* [getTradeHistory](#getTradeHistory)
+* [getRecentTrades](#getRecentTrades)
+* [getMarketHistory](#getMarketHistory)
+* [getMarketHistoryBuckets](#getMarketHistoryBuckets)
 
-<a name="getFollowers" />
+<a name="getTicker" />
 
-### getFollowers
+### getTicker
 
-[Back to Follow-API TOC](#followToc) | [Back to TOC](#toc)
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getVolume" />
+
+### getVolume
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getOrderBook" />
+
+### getOrderBook
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getTradeHistory" />
+
+### getTradeHistory
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getRecentTrades" />
+
+### getRecentTrades
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getMarketHistory" />
+
+### getMarketHistory
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
+
+<a name="getMarketHistoryBuckets" />
+
+### getMarketHistoryBuckets
+
+[Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 ## Account by key
 
