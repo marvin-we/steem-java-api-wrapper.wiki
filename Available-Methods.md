@@ -111,25 +111,65 @@ The method requires three parameters in total: The `start` date, the `end` date 
 List<MarketTrade> marketTrades = steemJ.getTradeHistory(new TimePointSec("2016-08-08T12:24:17"), new TimePointSec(System.currentTimeMillis()), (short) 10);
 ```
 
-The call above will return the `10` latest trades fullfilled between the `2016-08-08T12:24:17` and `now`.
+The call above will return the `10` latest trades fulfilled between the `2016-08-08T12:24:17` and `now`.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 <a name="getRecentTrades" />
 
 ### getRecentTrades
+Use this method to request the most recent trades for the internal SBD:STEEM market. The number of results is limited by the <code>limit</code> parameter. Please notice that the maximum number of recent trades is `500` - If a limit greater than this value is used, an Exception will be thrown.
+
+```JAVA
+List<MarketTrade> marketTrades = steemJ.getRecentTrades((short) 10);
+```
+
+The call above will return the latest '10' fulfilled transactions.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 <a name="getMarketHistory" />
 
 ### getMarketHistory
+Use this method to receive the market history for the internal SBD:STEEM market.
+
+```JAVA
+List<Bucket> marketHistory = MarketHistoryApi.getMarketHistory(3600, new TimePointSec("2017-08-08T12:24:17"), new TimePointSec(System.currentTimeMillis()));
+```
+
+The method above will request the market history between the `2017-08-08T12:24:17` and `now` while the result is splitted into buckets. Each bucket represents a timespan of `3600`.
+
+Please notice that the node needs to support the requested bucket timespan. It is possible to request the available timespans using the [getMarketHistoryBuckets](#getMarketHistoryBuckets) method.
+
+Each bucket entry provides detailed information about the market situation for the timespan tracked by this bucket. A bucket consists of the:
+
+* Bucket size,
+* Bucket id,
+* SBD close value,
+* STEEM close value,
+* SBD open value,
+* STEEM open value,
+* SBD volume,
+* STEEM volume,
+* SBD high,
+* STEEM high,
+* SBD low,
+* STEEM low
+
+While those values are associated with the timespan tracked by the bucket.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 <a name="getMarketHistoryBuckets" />
 
 ### getMarketHistoryBuckets
+Use this method to receive the bucket seconds being tracked by the node.
+
+```JAVA
+List<Integer> marketHistoryBuckets = steemJ.getMarketHistoryBuckets();
+```
+
+The result of this method is a list of available timespans tracked by the node. An example response could be `{15,60,300,3600,86400}` which means the node tracks buckets for a 15, 60, 300, 3600 and 86400 second timespan.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
