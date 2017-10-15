@@ -12,7 +12,15 @@ try {
    [...]
 ```
 
-The node needs to enable those plugins
+Please notice that a person running a node can activate or deactive specific plugins depending on hardware resources or personal needs. All API methods shown in this article are supported by SteemJ, but will only work if the plugins are enabled for the node you are connected to.
+
+You can check which plugins are enabled by a node by connected `SteemJ` against it and executing the `getApiByName` method.
+
+```JAVA
+Integer apiNumber = steemJ.getApiByName("follow_api");
+```
+
+The code above will try to get the API id for the follow_api. If the `follow_plugin` is disabled, the `apiNumber` object will be `null`, otherwise the API id is returned.
 
 <a name="toc"/>
 
