@@ -7,7 +7,7 @@ SteemJConfig myConfig = SteemJConfig.getInstance();
 myConfig.setDefaultAccount(new AccountName("steemj"));
 
 try {
-   // Create a new apiWrapper with your config object.
+   // SteemJ will automatically pick up the configuration made above.
    SteemJ steemJ = new SteemJ();
    [...]
 ```
