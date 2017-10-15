@@ -88,12 +88,30 @@ As shown above the method has no parameter too and also the returned volumes are
 <a name="getOrderBook" />
 
 ### getOrderBook
+Use this method to receive the current order book of the internal SBD:STEEM market.
+
+The method has one parameter (the `limit`) which is used to define the maximum number of asks and bids that should be returned. Please notice that the maximum number of asks/bids is `500` - If you define a limit greater this value an Exception will be thrown.
+
+```JAVA
+OrderBook orderBook = steemJ.getOrderBook((short) 50);
+```
+
+The call above will return the next `50` active asks and bids.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
 <a name="getTradeHistory" />
 
 ### getTradeHistory
+Use this method to get the trade history of the internal SBD:STEEM market between the defined <code>start</code> and <code>end</code> time.
+
+The method requires three parameters in total: The `start` date, the `end` date and the maximum number of trades to be returned. Please notice that the maximum number of entries is limitted to `1000` entries. If more values requested an exception will be thrown.
+
+```JAVA
+List<MarketTrade> marketTrades = steemJ.getTradeHistory(new TimePointSec("2016-08-08T12:24:17"), new TimePointSec(System.currentTimeMillis()), (short) 10);
+```
+
+The call above will return the `10` latest trades fullfilled between the `2016-08-08T12:24:17` and `now`.
 
 [Back to Market-History-API TOC](#historyMarketToc) | [Back to TOC](#toc)
 
