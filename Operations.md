@@ -139,7 +139,7 @@ steemJ.createComment(new AccountName("steemj"), new Permlink("testofsteemj040"),
 Updating a post requires you to provide the original permlink of the post so the Steem Node knows that you want to update an existing post:
 * The `permlinkOfThePostToUpdate` (e.g. "testofsteemj040")
 
-<b>Attention</b> It the permlink is not configured currently, SteemJ could accedently create a new post instead of updating an existing one.
+<b>Attention</b> If the permlink is not configured currently, SteemJ could accedently create a new post instead of updating an existing one.
 
 Beside that you pretty much define the same parameters than you do for a normal `post` operation:
 * The `title` of the post (e.g. "Test of SteemJ 0.4.0 update method")
