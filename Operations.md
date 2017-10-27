@@ -32,6 +32,7 @@ Now you can use the methods described below.
 * [Cancel Your Vote](#cancelVote)
 * [Follow Someone](#follow)
 * [Unfollow Someone](#unFollow)
+* [Reblog A Post](#reblog)
 * [Create A Post](#post)
 * [Create A Comment](#comment)
 * [Update A Post](#updatePost)
@@ -87,6 +88,23 @@ To unfollow the person again, simply call the `unfollow` method:
 
 ```Java
 steemJ.unfollow(new AccountName("cyriana"));
+```
+
+[Back to TOC](#toc)
+
+<a name="reblog" />
+
+## Reblog A Post
+Use this method to reblog/resteem a post of another author to share it with your community. 
+
+The 'reblog' method requires two parameters in total:
+* The `authorOfThePostToReblog` of the post to reblog/resteem (e.g. "dez1337")
+* The `permlinkOfThePostToReblog` of the post to reblog/resteem (e.g. "steem-java-api-learned-to-speak-graphene-update-5")
+
+Please be aware that there is no way to undo a reblog operation. If you are sure about resteeming a post a full example would look like this:
+
+```JAVA
+steemJ.reblog(new AccountName("dez1337"), new Permlink("steemj-v0-4-0-has-been-released-integrate-steem-into-your-java-project"));
 ```
 
 [Back to TOC](#toc)
