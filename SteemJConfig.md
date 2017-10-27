@@ -17,6 +17,7 @@ SteemJ comes with a common default configuration if you instantiate it which may
   * [Encoding Charset](#encodingCharset)<br> 
   * [Address Prefix](#addressPrefix)<br> 
   * [Chain ID](#chainId)<br> 
+  * [Validation Level](#validationLevel)<br> 
   * [SteemJ Weight](#steemjWeight)<br> 
 * [System Properties](#systemProperties)<br> 
    * [Credentials](#envCredentials)<br> 
@@ -219,6 +220,17 @@ SteemJ is predefined to work with the Steem blockchain. However, if you work aga
 
 ```JAVA
 myConfig.setChainId("00000000000000000000000000000000");
+```
+
+[Back to TOC](#toc)
+
+<a name="validationLevel" />
+
+## Validation Level
+Since SteemJ Version 0.4.0 SteemJ will validate all operations before sending them to a Steem Node to avoid sending transactions that will be rejected anyway. However, this checks only work against the official Steem Chain - In case you work against a different chain you may want to adjust the validation level or disable the whole validation.
+
+```JAVA
+myConfig.setValidationLevel(ValidationType.SKIP_VALIDATION);
 ```
 
 [Back to TOC](#toc)
