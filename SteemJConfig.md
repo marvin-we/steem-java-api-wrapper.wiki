@@ -15,7 +15,7 @@ SteemJ comes with a common default configuration if you instantiate it which may
   * [Default Account](#defaultAccount)<br> 
   * [Private Keys](#privateKeys)<br> 
   * [Encoding Charset](#encodingCharset)<br> 
-  * [Steemit Address Prefix](#steemitAddressPrefix)<br> 
+  * [Address Prefix](#addressPrefix)<br> 
   * [Chain ID](#chainId)<br> 
   * [SteemJ Weight](#steemjWeight)<br> 
 * [System Properties](#systemProperties)<br> 
@@ -201,13 +201,13 @@ myConfig.setEncodingCharset(StandardCharsets.US_ASCII);
 
 [Back to TOC](#toc)
 
-<a name="steemitAddressPrefix" />
+<a name="addressPrefix" />
 
-## Steemit Address Prefix
+## Address Prefix
 SteemJ is predefined to work with the Steem blockchain. However, if you work against a different blockchain or the Steem Test Net, you need to provide a different address prefix to handle keys. 
 
 ```JAVA
-myConfig.setSteemitAddressPrefix(SteemitAddressPrefix.STM);
+myConfig.setAddressPrefix(SteemitAddressPrefix.STM);
 ```
 
 [Back to TOC](#toc)
