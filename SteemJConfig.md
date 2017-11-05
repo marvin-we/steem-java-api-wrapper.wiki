@@ -5,7 +5,7 @@ SteemJ comes with a common default configuration if you instantiate it which may
 <b>TOC</b><br>
 * [SteemJConfig Basics](#steemJConfigBasics)<br> 
 * [Configuration Examples](#configurationExamples)<br> 
-  * [Steem Node Endpoint](#steemNodeEndpoint)<br> 
+  * [Node Endpoints](#nodeEndpoints)<br> 
   * [Response Timeout](#responseTimeout)<br> 
   * [Socket Timeout](#socketTimeout)<br> 
   * [Date Time Pattern](#dateTimePattern)<br>  
@@ -45,14 +45,24 @@ SteemJConfig myConfig = SteemJConfig.getInstance();
 # Configuration Examples
 The following chapters explain and show the available configurations.
 
-<a name="steemNodeEndpoint" />
+<a name="nodeEndpoints" />
 
-## Steem Node Endpoint
-By default, SteemJ has a pre-defined pool of Steem Nodes ('wss://steemd.steemit.com', 'wss://seed.bitcoiner.me' and 'wss://steemd.minnowsupportproject.org'). This configuration is adequate for most usecases as the most common plugins are enabled. However, the following example shows how to add additional Steem Nodes to the connection pool.
+## Node Endpoint
+By default, SteemJ version 0.4.2 and greater is configured to use the official HTTP endpoint provided by Steem ('https://api.steemit.com'). This configuration is adequate for most usecases as the most common plugins are enabled. However, if you want to add additional nodes or connect to a WebSocket endpoint as older versions of SteemJ have done it, the following example shows how to add those endpoints to the connection pool.
 
 ```JAVA
 try {
-        myConfig.addWebsocketEndpointURI(new URI("wss://this.piston.rocks"));
+        ArrayList<Pair<URI, Boolean>> endpoints = new ArrayList<>();
+
+        ImmutablePair<URI, Boolean> webSocketEndpointOne = new ImmutablePair<>(new URI("wss://steemd.steemit.com"), true);
+        ImmutablePair<URI, Boolean> webSocketEndpointTwo = new ImmutablePair<>(new URI("wss://seed.bitcoiner.me"), true);
+        ImmutablePair<URI, Boolean> webSocketEndpointThree = new ImmutablePair<>(new URI("wss://steemd.minnowsupportproject.org"), true);
+
+        endpoints.add(webSocketEndpointOne );
+        endpoints.add(webSocketEndpointTwo );
+        endpoints.add(webSocketEndpointThree );
+
+        myConfig.setEndpointURIs(endpoints);
 } catch (URISyntaxException e) {
         throw new RuntimeException("The given URI is not valid.", e);
 }
@@ -63,9 +73,9 @@ If you want to override the whole pool you can do it like this:
 ```JAVA
 try {
         // Reset the currently configured endpoints.
-        myConfig.setWebSocketEndpointURIs(new ArrayList<Pair<URI, Boolean>>());
+        myConfig.setEndpointURIs(new ArrayList<Pair<URI, Boolean>>());
         // Change the default settings if needed.
-        myConfig.addWebSocketEndpointURI(new URI("wss://seed.bitcoiner.me"), true);
+        myConfig.addEndpointURI(new URI("wss://seed.bitcoiner.me"), true);
 } catch (URISyntaxException e) {
         throw new RuntimeException("The given URI is not valid.", e);
 }
