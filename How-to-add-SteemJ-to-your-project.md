@@ -22,7 +22,7 @@ To add SteemJ to your Maven project simply add the following dependency in your 
 <dependency>
   <groupId>eu.bittrade.libs</groupId>
   <artifactId>steemj-core</artifactId>
-  <version>0.4.0pr1</version>
+  <version>0.4.2</version>
 </dependency>
 [...]
 ```
@@ -36,7 +36,7 @@ To add SteemJ to your Ivy project simply add the following dependency in your <i
 
 ```XML
 [...]
-<dependency org="eu.bittrade.libs" name="steemj-core" rev="0.4.0pr1" />
+<dependency org="eu.bittrade.libs" name="steemj-core" rev="0.4.2" />
 [...]
 ```
 
@@ -49,7 +49,7 @@ To add SteemJ to your Gradle project simply add the following dependency in your
 
 ```GRADLE
 [...]
-compile 'eu.bittrade.libs:steemj-core:0.4.0pr1'
+compile 'eu.bittrade.libs:steemj-core:0.4.2'
 [...]
 ```
 
@@ -62,7 +62,7 @@ To add SteemJ to your Scala project simply add the following code to your projec
 
 ```SCALA
 [...]
-libraryDependencies += "eu.bittrade.libs" % "steemj-core" % "0.4.0pr1"
+libraryDependencies += "eu.bittrade.libs" % "steemj-core" % "0.4.2"
 [...]
 ```
 
@@ -75,7 +75,7 @@ To add SteemJ to your Groovy project the dependency manager Grape can be used. S
 
 ```GROOVY
 [...]
-@Grab(group='eu.bittrade.libs', module='steemj-core', version='0.4.0pr1')
+@Grab(group='eu.bittrade.libs', module='steemj-core', version='0.4.2')
 [...]
 ```
 
@@ -88,7 +88,7 @@ To add SteemJ to your Ivy project simply add the following dependency in your <i
 
 ```CLJ
 [...]
-[eu.bittrade.libs/steemj-core "0.4.0pr1"]
+[eu.bittrade.libs/steemj-core "0.4.2"]
 [...]
 ```
 
