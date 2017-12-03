@@ -30,6 +30,7 @@ The code above will try to get the API id for the follow_api. If the `follow_plu
   * [Network Broadcast API](#networkBroadcastAPI)
   * [Market History API](#marketHistoryAPI)
   * [Follow API](#followAPI)
+  * [Network Broadcast API](#networkBroadcastAPI)
 * [Legacy APIs](#legacy)
   * [Login API](#loginAPI)
 
@@ -397,6 +398,83 @@ In this case two pairs have been returned, providing the information that <i>dez
 
 [Back to Follow-API TOC](#followToc) | [Back to TOC](#toc)
 
+<a name="networkBroadcastAPI" />
+
+## Network Broadcast API
+The <i>network_broadcast_api</i> is used to broadcast transactions and blocks to the Steem Blockchain.
+
+<a name="networkBroadcastApiToc"/>
+
+<b>Network-Broadcast-API TOC</b><br>
+* [broadcastTransaction](#broadcastTransaction)
+* [broadcastTransactionSynchronous](#broadcastTransactionSynchronous)
+* [broadcastBlock](#broadcastBlock)
+
+
+<a name="broadcastTransaction" />
+
+### broadcastTransaction
+Broadcast a transaction on the Steem blockchain. This method will validate the transaction and return immediately. Please notice that this does not mean that the operation has been accepted and has been processed. If you want to make sure that this is the case use the [broadcastTransactionSynchronous](#broadcastTransactionSynchronous) method.
+	 
+```JAVA
+ArrayList<AccountName> requiredPostingAuths = new ArrayList<>();
+requiredPostingAuths.add(BaseTransactionalIT.STEEMJ_ACCOUNT_NAME);
+
+String id = "follow";
+String json = (new FollowOperation(BaseTransactionalIT.STEEMJ_ACCOUNT_NAME,
+BaseTransactionalIT.DEZ_ACCOUNT_NAME, Arrays.asList(FollowType.BLOG))).toJson();
+
+CustomJsonOperation customJsonOperation = new CustomJsonOperation(null, requiredPostingAuths, id, json);
+
+ArrayList<Operation> operations = new ArrayList<>();
+operations.add(customJsonOperation);
+
+DynamicGlobalProperty globalProperties = steemJ.getDynamicGlobalProperties();
+
+signedTransaction = new SignedTransaction(globalProperties.getHeadBlockId(), operations, null);
+
+signedTransaction.sign();
+
+steemJ.broadcastTransaction(signedTransaction);
+```
+
+The sample above creates a <i>follow</i> operation and broadcasts this operation to the Blockchain.
+
+[Back to Network-Broadcast-API TOC](#networkBroadcastApiToc) | [Back to TOC](#toc)
+
+<a name="broadcastTransactionSynchronous" />
+
+### broadcastTransactionSynchronous
+Use this method to authenticate to the RPC server by providing a <code>username</code> and a <code>password</code>.
+
+When setting up a Steem Node the operator has the possibility to protect specific APIs with a user name and a password. Requests to secured API-Endpoints require a login before being accessed. This can be achieved by using this method.
+	 
+```JAVA
+
+[...]
+CustomJsonOperation customJsonOperation = new CustomJsonOperation(null, requiredPostingAuths, id, json);
+[...]
+
+BroadcastTransactionSynchronousReturn result = steemJ.broadcastTransactionSynchronous(signedTransaction);
+```
+
+The sample above creates the same <i>follow</i> operation as the [broadcastTransaction](#broadcastTransaction) sample, but this time we receive a <code>result</code>. The result provides the following information:
+* id
+* blockNum
+* trxNum
+* expired
+
+[Back to Network-Broadcast-API TOC](#networkBroadcastApiToc) | [Back to TOC](#toc)
+
+<a name="broadcastBlock" />
+
+### broadcastBlock
+Use this method to broadcast a whole block.
+
+Will be documented soon...
+
+[Back to Network-Broadcast-API TOC](#networkBroadcastApiToc) | [Back to TOC](#toc)
+
 <a name="legacy" />
 
 # Legacy APIs
@@ -406,7 +484,7 @@ The APIs shown in the chapters below are not offered by default - There may be c
 
 <a name="loginAPI" />
 
-## LoginAPI
+## Login API
 The <i>login_api</i> provides a small collection of methods to authenticate against a node and to get some information about the node configuration.
 
 <a name="loginToc"/>
