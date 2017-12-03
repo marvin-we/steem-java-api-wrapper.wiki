@@ -405,6 +405,64 @@ The APIs shown in the chapters below are not offered by default - There may be c
 [Back to TOC](#toc)
 
 ## Login API
+<a name="loginToc"/>
+
+<b>Login-API TOC</b><br>
+* [login](#login)
+* [getApiByName](#getApiByName)
+* [getVersion](#getVersion)
+
+<a name="login" />
+
+### login
+Use this method to authenticate to the RPC server by providing a <code>username</code> and a <code>password</code>.
+
+When setting up a Steem Node the operator has the possibility to protect specific APIs with a user name and a password. Requests to secured API-Endpoints require a login before being accessed. This can be achieved by using this method.
+	 
+```JAVA
+steemJ.login(new AccountName("gilligan"), "s.s.minnow");
+```
+
+The sample shown above will return <code>true</code> if node is not protected at all or if the user <code>gilligan</code> with the password <code>s.s.minnow</code> has been added in the node configuration. If the node is protected, but <code>gilligan</code> used the wrong password the method will return false. 
+
+[Back to Login-API TOC](#loginToc) | [Back to TOC](#toc)
+
+<a name="getApiByName" />
+
+### getApiByName
+Use this method to receive the ID of an API or <code>null</code> if an API with the <code>apiName</code> does not exist or is disabled.
+
+```JAVA
+steemJ.getApiByName("database_api")
+```
+
+The sample above would return 1 as the <code>database_api</code> exists, is enabled and has the ID 1. 
+
+```JAVA
+steemJ.getApiByName("steemj-super-api");
+```
+
+The second sample will return null, as the <code>steemj-super-api</code> does not exist.
+
+[Back to Login-API TOC](#loginToc) | [Back to TOC](#toc)
+
+<a name="getVersion" />
+
+### getVersion
+Use this method to get detailed information about the Steem version of the node SteemJ is connected to.
+
+```JAVA
+SteemVersionInfo version = steemJ.getVersion();
+```
+
+The <code>version</code> object now contains the following information:
+* blockchainVersion
+* steemRevision
+* fcRevision
+
+The <code>blockchainVersion</code> shows which Steem Version is currently running (e.g. HF 19), while the both other values are the latest GIT commit the Steem version is based on. The <code>steemRevision</code> shows the GIT Commit ID for the Steem project, the <code>fcRevision</code> shows the latest commit of the FC project.
+
+[Back to Login-API TOC](#loginToc) | [Back to TOC](#toc)
 
 ## Block Info 
 
