@@ -26,11 +26,27 @@ The code above will try to get the API id for the follow_api. If the `follow_plu
 
 <b>TOC</b><br>
 
-* [Market History API](#marketHistoryAPI)
-* [Follow API](#followAPI)
+* [Latest APIs](#latest)
+  * [Network Broadcast API](#networkBroadcastAPI)
+  * [Market History API](#marketHistoryAPI)
+  * [Follow API](#followAPI)
+* [Legacy APIs](#legacy)
+  * [Login API](#loginAPI)
+
+<a name="latest" />
+
+# Latest APIs
+The APIs shown in the chapters below are currently offered and supported by the official Steem-Endpoint ([https://api.steemit.com](https://api.steemit.com)).
+
+[Back to TOC](#toc)
+
+<a name="databaseAPI" />
 
 ## Database API
 
+Will be documented soon ...
+
+[Back to Database-API TOC](#databaseToc) | [Back to TOC](#toc)
 
 <a name="marketHistoryAPI" />
 
@@ -384,3 +400,12 @@ good-karma: 3
 In this case two pairs have been returned, providing the information that <i>dez1337</i> has currently resteemed one post from <i>ausbitsbank</i> in his blog history, and three posts from <i>good-karma</i>.
 
 [Back to Follow-API TOC](#followToc) | [Back to TOC](#toc)
+
+<a name="legacy" />
+
+# Legacy APIs
+The APIs shown in the chapters below are not offered by default - There may be chance that the node you are connected to still offers those methods.
+
+[Back to TOC](#toc)
+
+## Login API
