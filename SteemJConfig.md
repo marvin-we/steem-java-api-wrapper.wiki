@@ -19,6 +19,7 @@ SteemJ comes with a common default configuration if you instantiate it which may
   * [Chain ID](#chainId)<br> 
   * [Validation Level](#validationLevel)<br> 
   * [SteemJ Weight](#steemjWeight)<br> 
+  * [Expected Symbol Types](#symbolTypes)<br> 
 * [System Properties](#systemProperties)<br> 
    * [Credentials](#envCredentials)<br> 
    * [Default Account](#envDefaultAccount)<br> 
@@ -265,6 +266,19 @@ This option can be used to support SteemJ. If set to a value greater than 0 a `B
 
 ```JAVA
 myConfig.setSteemJWeight((short)1000);
+```
+
+[Back to TOC](#toc)
+
+<a name="symbolTypes" />
+
+## Expected Symbol Types
+SteemJ 0.4.0 added a build in validation to a lot of methods and objects, but was hardcoded to use the <i>normal</i> Steem Token Types (SBD, STEEM, VESTS). As you may want to work against other chains or a TestNet where other Symbol Types are used, SteemJ now allows to define the expected token types.
+
+```JAVA
+myConfig.setDollarSymbol(AssetSymbolType.SBD);
+myConfig.setTokenSymbol(AssetSymbolType.TEST);
+myConfig.setVestsSymbol(AssetSymbolType.VESTS);
 ```
 
 [Back to TOC](#toc)
