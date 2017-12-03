@@ -247,7 +247,9 @@ steemJ.claimRewards();
 The method has the same functionallity as the "Redeem Rewards" button in your Steemit.com Wallet.
 
 <center>
+
 ![SteemitScreenshot](https://imgur.com/DykVOmY.png)
+
 </center>
 
 [Back to TOC](#toc)
