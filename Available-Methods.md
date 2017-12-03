@@ -193,10 +193,6 @@ The result of this method is a list of available timespans tracked by the node. 
 
 ## History API
 
-## Block Info 
-
-## Block statistics
-
 <a name="followAPI" />
 
 ## Follow API
@@ -409,3 +405,7 @@ The APIs shown in the chapters below are not offered by default - There may be c
 [Back to TOC](#toc)
 
 ## Login API
+
+## Block Info 
+
+## Block statistics
