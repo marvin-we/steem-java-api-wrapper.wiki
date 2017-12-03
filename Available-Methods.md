@@ -404,7 +404,11 @@ The APIs shown in the chapters below are not offered by default - There may be c
 
 [Back to TOC](#toc)
 
-## Login API
+<a name="loginAPI" />
+
+## LoginAPI
+The <i>login_api</i> provides a small collection of methods to authenticate against a node and to get some information about the node configuration.
+
 <a name="loginToc"/>
 
 <b>Login-API TOC</b><br>
