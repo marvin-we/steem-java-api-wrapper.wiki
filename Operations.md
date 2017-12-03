@@ -38,6 +38,9 @@ Now you can use the methods described below.
 * [Update A Post](#updatePost)
 * [Update A Comment](#updateComment)
 * [Delete A Post Or A Comment](#delete)
+* [Transfer Your Tokens](#transfer)
+* [Delegate SteemPower To Another Account](#delegate)
+* [Claim Your Rewards](#claimRewards)
 
 <a name="vote" />
 
@@ -196,5 +199,55 @@ Deleting a post or a comment is quite easy. Simply provide the `permlink` of the
 ```Java
 steemJ.deletePostOrComment(new Permlink("testofsteemj040"));
 ```
+
+[Back to TOC](#toc)
+
+<a name="transfer" />
+
+## Transfer Your Tokens
+The method shown below allows you to transfer the Token of your choice (STEEM, SBD, VESTS/SteemPower) to another account by providing the following parameters:
+* The target account (e.g. `dez1337`)
+* The amount and Token type to transfer (e.g. `1.0 STEEM`)
+* A message (e.g. `Hello @dez1337 - I've send you one STEEM.`)
+
+```Java
+steemJ.transfer(new AccountName("dez1337"), new Asset(1.0, AssetSymbolType.STEEM), "Hello @dez1337 - I've send you one STEEM.");
+```
+
+[Back to TOC](#toc)
+
+<a name="delegate" />
+
+## Delegate SteemPower To Another Account
+Use this method to delegate your SteemPower to another account.
+
+When SteemPower is delegated it is basically added to the SteemPower of the target account while the target account is not able to transfer or withdraw this SteemPower. The main usage of this functionallity is to support other users or innitiatives.
+
+Delegating SteemPower with SteemJ can be done by providing the following twi parameters to the `delegateVestingShares` method:
+* The target account
+* The amount to send (Make sure that VESTS is used as the Symbol)
+
+```Java
+steemJ.delegateVestingShares(new AccountName("dez1337"), new Asset(10L, AssetSymbolType.VESTS));
+```
+
+The sample above would delegate `0.00010 VESTS` to `dez1337`.
+
+[Back to TOC](#toc)
+
+<a name="claimRewards" />
+
+## Claim Your Rewards
+This method allows you to claim the rewards of an account.
+
+```Java
+steemJ.claimRewards();
+```
+
+The method has the same functionallity as the "Redeem Rewards" button in your Steemit.com Wallet.
+
+<center>
+![SteemitScreenshot](https://imgur.com/DykVOmY.png)
+</center>
 
 [Back to TOC](#toc)
