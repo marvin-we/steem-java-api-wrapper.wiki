@@ -20,4 +20,4 @@ SteemJ itself is a wrapper of the Steem-RPC-Api and can be used by third party d
 <a name="furtherInformation"/>
 
 # Further Information
-Please have a look at the SideBar to find several additional Wiki-Pages containing background information and examples. If you are interested in general news regarding the project you should follow the official [SteemJ account on Steemit](https://steemit.com/introduceyourself/@steemj).
+Please have a look at the SideBar to find several additional Wiki-Pages containing background information and examples. If you are interested in general news regarding the project you should follow the official [SteemJ account on Steemit](https://steemit.com/@steemj).
